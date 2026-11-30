@@ -16,7 +16,7 @@ const facts = [
   {
     Icon: FolderKanban,
     title: "Projects",
-    body: "Ten client builds shipped for businesses in Ireland, the UK, the US and the UAE: agency sites, e-commerce stores and booking systems with real payments.",
+    body: "38 live client projects for businesses in Pakistan, the UAE, the US, the UK, Ireland and Bahrain: clinic systems and CRMs, booking platforms with real payments, e-commerce stores and brand sites.",
   },
 ]
 
@@ -85,18 +85,15 @@ export default function About() {
         <div className="lg:col-span-5">
           <Reveal variant="clip" className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
             <TiltCard max={5} className="overflow-hidden rounded-[1.75rem] border border-rule bg-[hsl(140_5%_7%)]">
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative aspect-[3/4] overflow-hidden">
                 <Image
-                  src="/usman-portrait.jpg"
+                  src="/usman-portrait.png"
                   alt="Portrait of Usman Arshad"
                   fill
                   sizes="(min-width: 1024px) 38vw, 100vw"
-                  className="object-cover object-[50%_28%]"
+                  className="object-cover object-top"
                 />
                 <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[hsl(140_5%_7%)] to-transparent" />
-                <span className="absolute right-5 top-5 rounded-full border border-bone/20 bg-ink/60 px-3 py-1 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-bone">
-                  dev.usman
-                </span>
               </div>
               <div className="relative -mt-10 px-6 pb-6 sm:px-7">
                 <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-bone">Usman Arshad</p>

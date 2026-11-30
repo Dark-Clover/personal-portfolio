@@ -82,7 +82,7 @@ const personLd = {
   "@type": "Person",
   name: "Usman Arshad",
   url: SITE,
-  image: `${SITE}/usman-portrait.jpg`,
+  image: `${SITE}/usman-portrait.png`,
   jobTitle: "Full-Stack Developer",
   address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Bahria University Islamabad" },
