@@ -117,9 +117,11 @@ Steps 1–5 below are DONE:
 - `countries.md` updated. tsc: only 4 old errors in untouched legacy files (image-optimizer.tsx, performance-init.ts).
 **Only step 6 (questions) remains.**
 
-## Remaining (updated 2026-11-30, third session)
-Everything is done and committed (0cec439). Years removed from client projects; Rubina shows Stripe + Authorize.net; Big Hustler live at https://thebighustler.vercel.app (alias added); stats derived from data; unused components deleted. Upwork skipped (user said no need).
-Only open item: **countries** for the blank rows in `Downloads\portfolio-intake\countries.md`. When he gives them, set `board.region` in `data/projects.ts` (add a code to `regionCode` in departures-board.tsx if it's a new country). "Countries Served" stat updates by itself.
+## Status (2026-11-30, end of day)
+All done and committed (latest: route-map board, flags, Melon by Anam, payment/API skills, WhatsApp +92 339 5656599, all countries filled, scroll perf fixes). Nothing open.
+- Resume (public/usman-resume.html) keeps +92 333 8239991: user said leave it.
+- Perf check: `node .impeccable/tools/gpu-shot.mjs http://localhost:3000/ out.png 1600 1000 10000 "$(cat .impeccable/tools/scroll-perf.js)"` (headless uses SwiftShader, so WebGL looks worse than on a real GPU).
+- New country: add flag in components/flag.tsx, pin in .impeccable/tools/gen-world-dots.mjs, re-run it, and a label spot in route-map.tsx LABEL_PLACE if it crowds a neighbour.
 
 ## Tools
 - Vercel CLI logged in as `usman11arshad22-9210`. Teams: `usman11arshad22-gmailcoms-projects` (30), `triadic1` (8). `vercel projects ls --scope <team>`. **Never read env vars.**
