@@ -13,6 +13,7 @@ import SmoothScroll from "@/components/motion/smooth-scroll"
 import Cursor from "@/components/motion/cursor"
 import VelocityMarquee from "@/components/motion/velocity-marquee"
 import ScrollStageGate from "@/components/three/scroll-stage-gate"
+import CommandMenu from "@/components/command-menu"
 
 /**
  * Server-rendered single page. Every section's content is in the initial HTML,
@@ -57,6 +58,7 @@ export default function Home() {
       <Toaster />
       <Accessibility />
       <Cursor />
+      <CommandMenu />
     </SmoothScroll>
   )
 }

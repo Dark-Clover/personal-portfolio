@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<!-- Rendered to public/og-image.png (1200x630) by .impeccable/tools/make-og.mjs -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Sora:wght@600;700&family=Inter:wght@500&display=block" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; background: #0B0D0C; overflow: hidden; }
+  body { position: relative; font-family: Inter, sans-serif; color: #E8E6DF; }
+  .grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; padding: 4px; opacity: .55; }
+  .grid span { background: #121513; border-radius: 3px; position: relative; }
+  .grid span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #0B0D0C; }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 35% 50%, transparent 30%, #0B0D0C 85%); }
+  .wrap { position: absolute; inset: 0; padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .mark { font-family: "JetBrains Mono"; font-weight: 600; font-size: 26px; }
+  .mark b { color: #10B981; font-weight: 600; }
+  .label { font-family: "JetBrains Mono"; font-weight: 500; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: #9EA09A; display: flex; align-items: center; gap: 12px; }
+  .lamp { width: 12px; height: 12px; border-radius: 99px; background: #10B981; }
+  .row { display: flex; gap: 5px; }
+  .flap { width: 54px; height: 76px; background: #1A1D1B; border-radius: 4px; display: grid; place-items: center; position: relative;
+    font-family: "JetBrains Mono"; font-weight: 600; font-size: 46px; color: #E8E6DF; }
+  .flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0B0D0C; }
+  .flap.s { width: 34px; height: 48px; font-size: 28px; }
+  .flap.live { color: #10B981; }
+  .flap.gap { background: transparent; }
+  .flap.gap::after { display: none; }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .stats { display: flex; gap: 40px; font-family: Inter; font-size: 22px; color: #9EA09A; }
+  .stats b { font-family: Sora; font-weight: 700; color: #E8E6DF; font-size: 34px; display: block; margin-bottom: 2px; letter-spacing: -.02em; }
+  .photo { position: absolute; right: 72px; top: 132px; width: 250px; height: 312px; border-radius: 28px; overflow: hidden; border: 1px solid #2A2E2B;
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,.9); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.15) contrast(1.05); }
+</style>
+</head>
+<body>
+  <div class="grid" id="grid"></div>
+  <div class="vignette"></div>
+  <div class="photo"><img src="../../public/usman-portrait.jpg" alt="" /></div>
+  <div class="wrap">
+    <div class="top">
+      <div class="mark"><b>dev</b>.usman</div>
+      <div class="label" style="margin-right: 300px"><span class="lamp"></span>Departures · Islamabad</div>
+    </div>
+    <div class="stack">
+      <div class="row" data-text="USMAN"></div>
+      <div class="row" data-text="ARSHAD"></div>
+      <div class="row" data-text="FULL-STACK DEV" data-size="s" data-live="1"></div>
+    </div>
+    <div class="stats">
+      <div><b id="n-projects">38</b>live client projects</div>
+      <div><b id="n-countries">6</b>countries</div>
+      <div><b>Next.js · Supabase · Stripe</b>booking, clinic, CRM &amp; e-commerce</div>
+    </div>
+  </div>
+  <script>
+    const g = document.getElementById("grid")
+    for (let i = 0; i < 20 * 8; i++) g.appendChild(document.createElement("span"))
+    document.querySelectorAll(".row").forEach((r) => {
+      for (const ch of r.dataset.text) {
+        const f = document.createElement("span")
+        f.className = "flap" + (r.dataset.size ? " " + r.dataset.size : "") + (r.dataset.live ? " live" : "") + (ch === " " ? " gap" : "")
+        f.textContent = ch === " " ? "" : ch
+        r.appendChild(f)
+      }
+    })
+    const q = new URLSearchParams(location.search)
+    if (q.get("p")) document.getElementById("n-projects").textContent = q.get("p")
+    if (q.get("c")) document.getElementById("n-countries").textContent = q.get("c")
+  </script>
+</body>
+</html>

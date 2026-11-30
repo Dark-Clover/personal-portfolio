@@ -25,7 +25,7 @@ const nextConfig = {
   // Performance optimizations
   experimental: {
     // Remove optimizeCss which requires critters
-    optimizePackageImports: ['framer-motion', 'lucide-react', 'three', 'gsap'],
+    optimizePackageImports: ['framer-motion', 'lucide-react', 'three'],
   },
   // Improve build performance
   compiler: {

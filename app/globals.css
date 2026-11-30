@@ -591,3 +591,85 @@
     content: none;
   }
 }
+
+/* ==========================================================================
+   Hover-scroll project screenshot (components/scroll-shot.tsx)
+   ========================================================================== */
+@layer components {
+  .scroll-shot {
+    transform: translateY(0);
+    /* Way back up: quick */
+    transition: transform 900ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .scroll-frame:hover .scroll-shot {
+      transform: translateY(var(--travel));
+      /* Way down: slow and even, like someone reading the page */
+      transition: transform var(--scroll-dur) cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    .scroll-shot-hint {
+      display: inline-flex;
+    }
+    .scroll-frame:hover .scroll-shot-hint {
+      opacity: 0;
+    }
+  }
+  .scroll-shot-mouse {
+    position: relative;
+    width: 0.6rem;
+    height: 0.9rem;
+    border: 1.5px solid currentColor;
+    border-radius: 9999px;
+  }
+  .scroll-shot-mouse::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0.15rem;
+    width: 2px;
+    height: 0.2rem;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-shot-mouse::after {
+      animation: mouse-wheel 1.6s var(--ease-out) infinite;
+    }
+  }
+  @keyframes mouse-wheel {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(0.3rem); opacity: 0; }
+  }
+}
+
+/* ==========================================================================
+   Boarding pass (components/boarding-pass.tsx)
+   ========================================================================== */
+@layer components {
+  .pass-notch {
+    position: absolute;
+    z-index: 1;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    background: hsl(var(--c-ink));
+    border: 1px solid hsl(var(--c-emerald) / 0.3);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Prints out of the slot: wipe down from the top edge */
+    .boarding-pass {
+      animation: pass-print 700ms var(--ease-out) both;
+    }
+  }
+  @keyframes pass-print {
+    from {
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(-12px);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      transform: none;
+    }
+  }
+}

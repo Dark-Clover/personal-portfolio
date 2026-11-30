@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react"
 import * as Dialog from "@radix-ui/react-dialog"
-import { Menu, X, Github, Linkedin, Instagram, Download } from "lucide-react"
+import { Menu, X, Github, Linkedin, Instagram, Download, Search, Volume2, VolumeX } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { isSoundOn, onSoundChange, setSound } from "@/lib/flap-sound"
+import { OPEN_COMMAND_MENU } from "./command-menu"
 import ResumeDownloadButton from "./resume-download-button"
 
 const navLinks = [
@@ -33,6 +35,14 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState("home")
   const [open, setOpen] = useState(false)
+  const [sound, setSoundState] = useState(false)
+  const [mac, setMac] = useState(false)
+
+  useEffect(() => {
+    setSoundState(isSoundOn())
+    setMac(/Mac|iPhone|iPad/.test(navigator.platform))
+    return onSoundChange(setSoundState)
+  }, [])
 
   // Header gains a ground + hairline once content scrolls beneath it.
   useEffect(() => {
@@ -98,6 +108,26 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_MENU))}
+            aria-label="Open command menu"
+            className="pressable mr-1 hidden h-9 items-center gap-2 rounded-full border border-rule pl-3 pr-2 text-sm text-ash hover:border-ash/50 hover:text-bone md:flex"
+          >
+            <Search aria-hidden="true" className="size-4" />
+            <span>Search</span>
+            <kbd className="rounded-md bg-flap px-1.5 py-0.5 font-mono text-[0.7rem] text-bone/80">{mac ? "⌘K" : "Ctrl K"}</kbd>
+          </button>
+          <button
+            type="button"
+            onClick={() => setSound(!sound)}
+            aria-pressed={sound}
+            aria-label={sound ? "Turn flap sound off" : "Turn flap sound on"}
+            title={sound ? "Flap sound: on" : "Flap sound: off"}
+            className={cn("pressable grid size-10 place-items-center rounded-sm hover:bg-flap", sound ? "text-emerald" : "text-ash hover:text-bone")}
+          >
+            {sound ? <Volume2 className="size-[18px]" aria-hidden="true" /> : <VolumeX className="size-[18px]" aria-hidden="true" />}
+          </button>
           <ul className="hidden items-center gap-1 sm:flex">
             {socials.slice(0, 2).map(({ name, href, Icon }) => (
               <li key={name}>

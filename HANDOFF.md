@@ -117,11 +117,19 @@ Steps 1–5 below are DONE:
 - `countries.md` updated. tsc: only 4 old errors in untouched legacy files (image-optimizer.tsx, performance-init.ts).
 **Only step 6 (questions) remains.**
 
-## Status (2026-11-30, end of day)
-All done and committed (latest: route-map board, flags, Melon by Anam, payment/API skills, WhatsApp +92 339 5656599, all countries filled, scroll perf fixes). Nothing open.
-- Resume (public/usman-resume.html) keeps +92 333 8239991: user said leave it.
-- Perf check: `node .impeccable/tools/gpu-shot.mjs http://localhost:3000/ out.png 1600 1000 10000 "$(cat .impeccable/tools/scroll-perf.js)"` (headless uses SwiftShader, so WebGL looks worse than on a real GPU).
-- New country: add flag in components/flag.tsx, pin in .impeccable/tools/gen-world-dots.mjs, re-run it, and a label spot in route-map.tsx LABEL_PLACE if it crowds a neighbour.
+## Status (2026-11-30, late)
+All committed and pushed. Latest round ("final touches"):
+- Hover-scroll full-page screenshots in project frames: `components/scroll-shot.tsx`, images in `public/projects/full/*.webp`, heights in `data/project-shots.ts`. Re-capture: `node .impeccable/tools/full-shots.mjs [slug ...]`.
+- Boarding-pass after the contact form: `components/boarding-pass.tsx` (decorative flight no./seat/barcode are hashed from the visitor's name).
+- Ctrl/Cmd K command menu: `components/command-menu.tsx` (cmdk + radix dialog). Events: `open-command-menu`, `filter-projects`, `goto-project`.
+- Terminal extras: projects --country/--type, open <client>, ls, cat readme.md, menu, sound, whereis, ping, stats, sudo hire usman (opens WhatsApp).
+- Flap sound (off by default, Web Audio, no files): `lib/flap-sound.ts`, toggle in navbar / menu / terminal.
+- Contact details in one place: `lib/contact.ts`.
+- OG image: `node .impeccable/tools/make-og.mjs` renders `.impeccable/tools/og.html` -> `public/og-image.png` with live counts. Layout has full metadata + Person JSON-LD (description hardcodes 38 projects / 6 countries: update when that changes).
+- Removed ~40 unused npm packages. `.env.example` explains mailto is the default.
+- Resume keeps +92 333 8239991 (user said leave it).
+- Perf check: `node .impeccable/tools/gpu-shot.mjs http://localhost:3000/ out.png 1600 1000 10000 "$(cat .impeccable/tools/scroll-perf.js)"` (headless = SwiftShader, so WebGL looks worse than on a real GPU).
+- New country: flag in components/flag.tsx, pin in .impeccable/tools/gen-world-dots.mjs (re-run), label spot in route-map.tsx LABEL_PLACE if it crowds a neighbour.
 
 ## Tools
 - Vercel CLI logged in as `usman11arshad22-9210`. Teams: `usman11arshad22-gmailcoms-projects` (30), `triadic1` (8). `vercel projects ls --scope <team>`. **Never read env vars.**

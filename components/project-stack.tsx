@@ -1,7 +1,6 @@
 "use client"
 
 import { useRef } from "react"
-import Image from "next/image"
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { ArrowUpRight, Check } from "lucide-react"
 import { projectGroups, type Project } from "@/data/projects"
@@ -11,6 +10,7 @@ import { cn } from "@/lib/utils"
 import SplitFlap from "./board/split-flap"
 import TechIcon, { isTech } from "./tech-icon"
 import TiltCard from "./motion/tilt-card"
+import ScrollShot from "./scroll-shot"
 import Magnetic from "./motion/magnetic"
 import Reveal from "./motion/reveal"
 
@@ -89,15 +89,8 @@ function Card({
                     <span className="flex-1 truncate text-center font-mono text-xs text-ash">{host(project.demo) || name}</span>
                     <span className="w-10" aria-hidden="true" />
                   </div>
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <Image
-                      src={project.image}
-                      alt={`Screenshot of ${project.title}`}
-                      fill
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                      className="object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-                      priority={index < 1}
-                    />
+                  <div className="scroll-frame relative aspect-[16/10] overflow-hidden">
+                    <ScrollShot image={project.image} alt={`Screenshot of ${project.title}`} priority={index < 1} />
                   </div>
                 </div>
               </TiltCard>

@@ -6,8 +6,9 @@ import { Mail, Phone, Clock, Github, Linkedin, Instagram, Upload, X, Send } from
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/components/ui/use-toast"
 import { cn } from "@/lib/utils"
-import SplitFlap from "./board/split-flap"
 import SectionHeader from "./section-header"
+import BoardingPass, { type Pass } from "./boarding-pass"
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/contact"
 
 /**
  * Submissions go to Web3Forms (https://web3forms.com). Its access key is meant
@@ -17,7 +18,6 @@ import SectionHeader from "./section-header"
  */
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
 const ATTACHMENTS_ENABLED = process.env.NEXT_PUBLIC_FORM_ATTACHMENTS === "true"
-const EMAIL = "usman11arshad22@gmail.com"
 
 const projectTypes = [
   "Web Development",
@@ -73,7 +73,7 @@ export default function Contact() {
   const { toast } = useToast()
   const formRef = useRef<HTMLFormElement>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [sent, setSent] = useState(false)
+  const [pass, setPass] = useState<Pass | null>(null)
   const [formData, setFormData] = useState(emptyForm)
   const [attachments, setAttachments] = useState<File[]>([])
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -139,13 +139,10 @@ export default function Contact() {
         formData.timeline && `Timeline: ${formData.timeline}`,
       ].filter(Boolean)
       const subject = formData.projectType ? `${formData.projectType} enquiry from ${formData.name}` : `Project enquiry from ${formData.name}`
-      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`
-      toast({
-        title: "Opening your email app",
-        description: `Your message is ready to send to ${EMAIL}. If nothing opens, email me directly.`,
-      })
-      setSent(true)
-      window.setTimeout(() => setSent(false), 4000)
+      const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`
+      window.location.href = mailto
+      // Print the boarding pass in place of the form.
+      setPass({ name: formData.name, email: formData.email, kind: formData.projectType, via: formData.preferredContact, mailto })
       return
     }
 
@@ -189,8 +186,7 @@ export default function Contact() {
         title: "Message sent successfully! 🎉",
         description: `Thanks for reaching out, ${formData.name}! I'll get back to you within 24 hours via ${formData.preferredContact}.`,
       })
-      setSent(true)
-      window.setTimeout(() => setSent(false), 4000)
+      setPass({ name: formData.name, email: formData.email, kind: formData.projectType, via: formData.preferredContact })
       setFormData(emptyForm)
       setAttachments([])
       setErrors({})
@@ -242,11 +238,11 @@ export default function Contact() {
               <div>
                 <dt className="text-sm text-ash">Phone &amp; WhatsApp</dt>
                 <dd className="flex flex-col items-start gap-1.5">
-                  <a href="tel:+923395656599" className="tabular text-bone underline decoration-rule underline-offset-4 hover:decoration-emerald">
-                    +92 339 5656599
+                  <a href={`tel:${PHONE_TEL}`} className="tabular text-bone underline decoration-rule underline-offset-4 hover:decoration-emerald">
+                    {PHONE_DISPLAY}
                   </a>
                   <a
-                    href="https://wa.me/923395656599"
+                    href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-emerald underline decoration-emerald/40 underline-offset-4 hover:decoration-emerald"
@@ -283,7 +279,17 @@ export default function Contact() {
           </ul>
         </aside>
 
-        {/* Form */}
+        {/* Form, or the boarding pass once the message has been handed to the email app */}
+        {pass ? (
+          <BoardingPass
+            pass={pass}
+            onReset={() => {
+              setPass(null)
+              setFormData(emptyForm)
+              setErrors({})
+            }}
+          />
+        ) : (
         <form ref={formRef} onSubmit={handleSubmit} noValidate className="lg:col-span-8" aria-describedby="form-note">
           <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
@@ -394,28 +400,22 @@ export default function Contact() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            {sent ? (
-              <span role="status" className="inline-flex h-14 items-center">
-                <SplitFlap text="Sent" live size="lg" />
-                <span className="sr-only">Message sent</span>
-              </span>
-            ) : (
-              <Button type="submit" size="lg" loading={isSubmitting}>
-                {isSubmitting ? (
-                  "Sending Message..."
-                ) : (
-                  <>
-                    <Send aria-hidden="true" />
-                    Send Message
-                  </>
-                )}
-              </Button>
-            )}
+            <Button type="submit" size="lg" loading={isSubmitting}>
+              {isSubmitting ? (
+                "Sending Message..."
+              ) : (
+                <>
+                  <Send aria-hidden="true" />
+                  Send Message
+                </>
+              )}
+            </Button>
             <p id="form-note" className="text-sm text-ash">
               I typically respond within 24 hours during business days
             </p>
           </div>
         </form>
+        )}
       </div>
     </section>
   )

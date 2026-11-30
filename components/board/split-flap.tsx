@@ -1,9 +1,10 @@
 "use client"
 
-import { memo, type CSSProperties, type ElementType } from "react"
+import { memo, useEffect, type CSSProperties, type ElementType } from "react"
 import { useInView } from "react-intersection-observer"
 import { useReducedMotion } from "framer-motion"
 import { cn } from "@/lib/utils"
+import { clatter } from "@/lib/flap-sound"
 
 type SplitFlapProps = {
   /** Text shown on the tiles. Rendered uppercase. */
@@ -46,6 +47,14 @@ function SplitFlap({
   const { ref, inView } = useInView({ triggerOnce: true, rootMargin: "0px 0px -10% 0px" })
   const settle = animate && !reduce && inView
   const chars = Array.from(text.toUpperCase())
+
+  // Optional sound: one burst when the tiles settle, or when the text changes after that (e.g. the clock).
+  useEffect(() => {
+    if (!inView || reduce) return
+    const t = window.setTimeout(() => clatter(chars.filter((c) => c !== " ").length), offset * 45)
+    return () => window.clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView, text])
 
   return (
     <Tag ref={ref} className={cn("flap-row", sizeClass[size], className)}>

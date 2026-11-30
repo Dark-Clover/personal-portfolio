@@ -55,6 +55,20 @@ function ProjectShowcase() {
     return () => window.removeEventListener("goto-project", onGoto)
   }, [scrollToProject])
 
+  // The command menu asks for a group: apply the filter and glide to the list.
+  useEffect(() => {
+    const onFilter = (e: Event) => {
+      const next = (e as CustomEvent<Filter>).detail
+      setFilter(next)
+      requestAnimationFrame(() => {
+        const top = listRef.current?.getBoundingClientRect().top ?? 0
+        scrollToTop(top + window.scrollY - 160)
+      })
+    }
+    window.addEventListener("filter-projects", onFilter)
+    return () => window.removeEventListener("filter-projects", onFilter)
+  }, [scrollToTop])
+
   useEffect(() => {
     if (!pending.current) return
     const id = pending.current

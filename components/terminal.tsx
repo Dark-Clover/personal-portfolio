@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { useInView } from "react-intersection-observer"
 import { useReducedMotion } from "framer-motion"
-import { projects } from "@/data/projects"
+import { projectGroups, projects } from "@/data/projects"
+import SplitFlap from "./board/split-flap"
+import { OPEN_COMMAND_MENU } from "./command-menu"
+import { EMAIL, PHONE_DISPLAY, WHATSAPP_URL } from "@/lib/contact"
+import { isSoundOn, setSound } from "@/lib/flap-sound"
 
 type Line = { kind: "in" | "out"; text: ReactNode }
 
@@ -22,9 +26,38 @@ const stack: Record<string, string[]> = {
 
 const clients = projects.filter((p) => p.category === "professional" && p.board)
 
-function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+const link = "text-bone underline decoration-rule underline-offset-4 hover:decoration-emerald"
+
+/** Lines for a list of client projects. */
+const projectLines = (list: typeof clients) =>
+  list.map((p) => (
+    <span key={p.id}>
+      <span className="inline-block w-44 text-bone">{p.board!.client}</span>
+      <span className="text-ash">{[p.board!.kind, p.board!.region].filter(Boolean).join(" · ")}</span>
+    </span>
+  ))
+
+const COUNTRY_ALIAS: Record<string, string> = { pk: "pakistan", ae: "uae", usa: "us", gb: "uk", bh: "bahrain", ie: "ireland" }
+
+/** `projects --country uae`, `projects --type system` */
+function filterProjects(args: string[]) {
+  const flag = (f: string) => {
+    const i = args.indexOf(f)
+    return i >= 0 ? (args[i + 1] ?? "") : ""
+  }
+  const c = flag("--country")
+  const country = COUNTRY_ALIAS[c] ?? c
+  const type = flag("--type")
+  let list = clients
+  if (country) list = list.filter((p) => (p.board!.region ?? "").toLowerCase() === country)
+  if (type)
+    list = list.filter(
+      (p) => p.group.startsWith(type) || (projectGroups.find((g) => g.id === p.group)?.label.toLowerCase().includes(type) ?? false),
+    )
+  return list
 }
+
+const goto = (id: string) => window.dispatchEvent(new CustomEvent("goto-project", { detail: id }))
 
 function downloadCV() {
   const a = document.createElement("a")
@@ -49,11 +82,15 @@ function run(raw: string): ReactNode[] | "clear" {
           ["whoami", "who is behind this terminal"],
           ["skills", "the full stack, by area"],
           ["stack <area>", "frontend · backend · payments · apis · mobile · devops · security · ai"],
-          ["projects", "client projects shipped"],
+          ["projects", "client projects (try --country uae, --type system)"],
+          ["open <client>", "jump to a project, e.g. open spaholics"],
           ["contact", "email and phone"],
           ["cv", "download my CV"],
+          ["menu", "the command menu (also Ctrl/⌘ K)"],
+          ["sound on|off", "split-flap clatter"],
           ["clear", "clear the screen"],
         ]} />,
+        <span key="x" className="text-ash">…and a few hidden ones. Developers know where to look.</span>,
       ]
     case "whoami":
       return [
@@ -73,21 +110,75 @@ function run(raw: string): ReactNode[] | "clear" {
       if (!area || !stack[area]) return [`usage: stack <${Object.keys(stack).join("|")}>`]
       return stack[area].map((s) => `- ${s}`)
     }
-    case "projects":
+    case "projects": {
+      const list = filterProjects(args)
+      if (!list.length) return ["No projects match. Try `projects --country uae` or `projects --type system`."]
+      return [`${list.length} client project${list.length === 1 ? "" : "s"}:`, ...projectLines(list), "Tip: `open <client>` jumps to one."]
+    }
+    case "ls":
+      if (!args.length)
+        return [
+          <span key="l">
+            <span className="text-emerald">clients/</span>  <span className="text-emerald">university/</span>  cv.pdf  readme.md
+          </span>,
+        ]
+      if (args[0].startsWith("client")) return projectLines(clients)
+      if (args[0].startsWith("uni")) return projects.filter((p) => p.category !== "professional").map((p) => `- ${p.title.split(" - ")[0]}`)
+      return [`ls: ${args[0]}: No such file or directory`]
+    case "cat":
+      if (args[0] === "readme.md")
+        return ["# Usman Arshad", "I build booking systems, clinic software, stores and brand sites that people actually use.", "Run `projects` to see them, or `sudo hire usman`."]
+      return [`cat: ${args[0] ?? ""}: No such file`]
+    case "open": {
+      const q = args.join(" ")
+      const slug = q.replace(/\s+/g, "-")
+      const hit = q
+        ? projects.find((p) => p.id.includes(slug) || p.title.toLowerCase().includes(q) || (p.board?.client.toLowerCase().includes(q) ?? false))
+        : undefined
+      if (!hit) return [`open: no project matching "${q}". Try \`projects\`.`]
+      setTimeout(() => goto(hit.id), 400)
+      return [<span key="o" className="text-emerald">Opening {hit.title.split(" - ")[0]} ...</span>]
+    }
+    case "menu":
+      setTimeout(() => window.dispatchEvent(new Event(OPEN_COMMAND_MENU)), 150)
+      return ["Opening the command menu ..."]
+    case "sound":
+      if (args[0] === "on" || args[0] === "off") {
+        setSound(args[0] === "on")
+        return [`flap sound ${args[0]}`]
+      }
+      return [`flap sound is ${isSoundOn() ? "on" : "off"}. usage: sound on|off`]
+    case "whereis":
+    case "location": {
+      const t = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Karachi" }).format(new Date())
       return [
-        `${clients.length} client projects:`,
-        ...clients.map((p) => (
-          <span key={p.id}>
-            <span className="inline-block w-44 text-bone">{p.board!.client}</span>
-            <span className="text-ash">{[p.board!.kind, p.board!.region].filter(Boolean).join(" · ")}</span>
-          </span>
-        )),
-        "Tip: scroll down to see each one.",
+        `Islamabad, Pakistan · local time ${t} (PKT, UTC+5)`,
+        `Clients so far: ${Array.from(new Set(clients.map((p) => p.board!.region).filter(Boolean))).join(", ")}`,
       ]
+    }
+    case "ping":
+      return [`PING usman (${EMAIL}): 56 data bytes`, "64 bytes from usman: icmp_seq=0 reply in < 24h", "--- 1 packet transmitted, 1 received, 0% loss ---"]
+    case "stats":
+      return [
+        `client projects   ${clients.length}`,
+        `countries         ${new Set(clients.map((p) => p.board!.region).filter(Boolean)).size}`,
+        `live              ${clients.length}/${clients.length}`,
+        "experience        2+ years",
+      ]
+    case "exit":
+    case "logout":
+      return ["There is no exit. Only `sudo hire usman`."]
+    case "rm":
+      return args.join(" ").includes("-rf")
+        ? [<span key="r" className="text-destructive">rm: permission denied. This portfolio is in production.</span>]
+        : ["rm: missing operand"]
+    case "vim":
+    case "nano":
+      return [`You are now stuck in ${name}. Kidding. Type \`help\`.`]
     case "contact":
       return [
-        <span key="e">email  <a className="text-bone underline decoration-rule underline-offset-4 hover:decoration-emerald" href="mailto:usman11arshad22@gmail.com">usman11arshad22@gmail.com</a></span>,
-        <span key="p">phone  <a className="text-bone underline decoration-rule underline-offset-4 hover:decoration-emerald" href="https://wa.me/923395656599" target="_blank" rel="noopener noreferrer">+92 339 5656599 (WhatsApp)</a></span>,
+        <span key="e">email  <a className={link} href={`mailto:${EMAIL}`}>{EMAIL}</a></span>,
+        <span key="p">phone  <a className={link} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{PHONE_DISPLAY} (WhatsApp)</a></span>,
       ]
     case "cv":
     case "resume":
@@ -97,8 +188,17 @@ function run(raw: string): ReactNode[] | "clear" {
       return "clear"
     case "sudo":
       if (args.join(" ") === "hire usman") {
-        setTimeout(() => scrollToId("contact"), 700)
-        return [<span key="s" className="text-emerald">Permission granted. Opening the contact form ...</span>]
+        const text = encodeURIComponent("Hi Usman, I saw your portfolio and I'd like to talk about a project.")
+        setTimeout(() => window.open(`${WHATSAPP_URL}?text=${text}`, "_blank", "noopener"), 1600)
+        return [
+          "[sudo] password for guest: ********",
+          <span key="s" className="flex items-center gap-3 py-1">
+            <SplitFlap text="Hired" live size="sm" />
+            <span className="text-emerald">permission granted</span>
+          </span>,
+          "Opening WhatsApp with a message ready ...",
+          <span key="f" className="text-ash">Prefer email? Type `contact`.</span>,
+        ]
       }
       return ["sudo: nice try. Try `sudo hire usman`."]
     default:

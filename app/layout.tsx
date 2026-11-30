@@ -1,28 +1,29 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Sora, Inter, JetBrains_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 import "../styles/accessibility.css"
 
 
-// Self-hosted at build time by next/font (no runtime request to Google)
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+// Self-hosted variable fonts (latin), in app/fonts. Downloaded once from Google Fonts,
+// so builds never depend on reaching Google (that fetch failed intermittently).
+const sora = localFont({
+  src: "./fonts/sora.woff2",
+  weight: "400 700",
   variable: "--font-sora",
   display: "swap",
 })
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "400 600",
   variable: "--font-inter",
   display: "swap",
 })
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500", "600"],
+const jetbrains = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
+  weight: "500 600",
   variable: "--font-jetbrains",
   display: "swap",
 })
@@ -32,23 +33,61 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 }
 
+const SITE = "https://www.usmanarshad.tech"
+const TITLE = "Usman Arshad | Full-Stack Developer, Islamabad"
+const DESCRIPTION =
+  "Full-stack developer in Islamabad. 38 live client projects across 6 countries: booking systems, clinic software, CRMs, e-commerce and brand sites, built with Next.js, Supabase and Stripe."
+
 export const metadata: Metadata = {
-  title: "Usman Arshad | Developer Portfolio",
-  description: "Full-stack developer specializing in web and mobile applications",
-  metadataBase: new URL("https://www.usmanarshad.tech"),
+  title: TITLE,
+  description: DESCRIPTION,
+  metadataBase: new URL(SITE),
+  alternates: { canonical: "/" },
+  authors: [{ name: "Usman Arshad", url: SITE }],
+  creator: "Usman Arshad",
+  keywords: [
+    "Usman Arshad",
+    "full-stack developer",
+    "Next.js developer",
+    "Islamabad",
+    "Pakistan",
+    "booking system",
+    "clinic management software",
+    "CRM",
+    "e-commerce",
+    "Supabase",
+    "Stripe",
+  ],
   openGraph: {
-    title: "Usman Arshad | Developer Portfolio",
-    description: "Full-stack developer specializing in web and mobile applications",
-    images: ["/og-image.png"],
     type: "website",
+    url: SITE,
+    siteName: "dev.usman",
+    locale: "en_US",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Usman Arshad, full-stack developer: 38 live client projects across 6 countries" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Usman Arshad | Developer Portfolio",
-    description: "Full-stack developer specializing in web and mobile applications",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
-    generator: 'v0.app'
+  robots: { index: true, follow: true },
+}
+
+/** Structured data so search engines know who this site is about. Facts only. */
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Usman Arshad",
+  url: SITE,
+  image: `${SITE}/usman-portrait.jpg`,
+  jobTitle: "Full-Stack Developer",
+  address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Bahria University Islamabad" },
+  knowsAbout: ["Next.js", "React", "TypeScript", "Supabase", "Stripe", "Node.js", "React Native", "Tailwind CSS"],
+  sameAs: ["https://github.com/Dark-Clover", "https://www.linkedin.com/in/usman-arshad-647235247", "https://www.instagram.com/usmaniii"],
 }
 
 export default function RootLayout({
@@ -65,6 +104,7 @@ export default function RootLayout({
       <head>
         {/* Marks JS as available before first paint so scroll reveals never hide content for no-JS visitors */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       </head>
       <body className="font-sans">
         {children}
