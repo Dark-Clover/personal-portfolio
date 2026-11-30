@@ -240,10 +240,18 @@ export default function Contact() {
             <div className="flex gap-4 border-t border-rule py-5">
               <Phone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-ash" />
               <div>
-                <dt className="text-sm text-ash">Phone</dt>
-                <dd>
-                  <a href="tel:+923243432335" className="tabular text-bone underline decoration-rule underline-offset-4 hover:decoration-emerald">
-                    +92 324 343 2335
+                <dt className="text-sm text-ash">Phone &amp; WhatsApp</dt>
+                <dd className="flex flex-col items-start gap-1.5">
+                  <a href="tel:+923395656599" className="tabular text-bone underline decoration-rule underline-offset-4 hover:decoration-emerald">
+                    +92 339 5656599
+                  </a>
+                  <a
+                    href="https://wa.me/923395656599"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-emerald underline decoration-emerald/40 underline-offset-4 hover:decoration-emerald"
+                  >
+                    Chat on WhatsApp
                   </a>
                 </dd>
               </div>

@@ -35,7 +35,7 @@ type Tile = { side: 1 | -1; u: number; y: number; z: number; speed: number; phas
 
 function Field({ word }: { word: React.MutableRefObject<string> }) {
   const mesh = useRef<InstancedMesh>(null)
-  const { size } = useThree()
+  const { size, invalidate } = useThree()
   const atlas = useMemo(() => makeAtlas(), [])
   const geometry = useMemo(() => new PlaneGeometry(TILE_W, TILE_H), [])
   const state = useMemo(() => new Float32Array(COUNT * 4), [])
@@ -84,6 +84,20 @@ function Field({ word }: { word: React.MutableRefObject<string> }) {
     mesh.current?.geometry.setAttribute("aState", new InstancedBufferAttribute(state, 4))
   }, [state])
 
+  // Render on demand: only when the page scrolls or the pointer moves (and while
+  // the damped values settle). Idle page = zero GPU work for this layer.
+  useEffect(() => {
+    const kick = () => invalidate()
+    window.addEventListener("scroll", kick, { passive: true })
+    window.addEventListener("pointermove", kick, { passive: true })
+    window.addEventListener("resize", kick)
+    return () => {
+      window.removeEventListener("scroll", kick)
+      window.removeEventListener("pointermove", kick)
+      window.removeEventListener("resize", kick)
+    }
+  }, [invalidate])
+
   useFrame((s, dt) => {
     const m = mesh.current
     if (!m) return
@@ -98,6 +112,11 @@ function Field({ word }: { word: React.MutableRefObject<string> }) {
     const dim = MathUtils.clamp((y - vh * 0.55) / (vh * 0.6), 0, 1) * 0.5
     const u = material.uniforms.uDim
     u.value = MathUtils.damp(u.value, dim, 5, delta)
+
+    // Off-screen behind the hero: nothing to draw.
+    m.visible = u.value > 0.002
+    // Keep drawing only until the damped values come to rest.
+    if (Math.abs(velocity.current) > 1 || Math.abs(lean.current) > 0.001 || Math.abs(u.value - dim) > 0.002) invalidate()
 
     // Where the content column ends, as a fraction of the half-viewport.
     const contentHalf = Math.min(size.width, PAGE_MAX) / 2 - GUTTER + 24
@@ -174,9 +193,10 @@ export default function ScrollStage() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
       <Canvas
-        dpr={[1, 1.5]}
+        frameloop="demand"
+        dpr={1}
         camera={{ position: [0, 0, 0], fov: FOV, near: 0.1, far: 80 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: false, alpha: true, powerPreference: "high-performance", stencil: false, depth: false }}
         eventSource={document.body}
         eventPrefix="client"
       >

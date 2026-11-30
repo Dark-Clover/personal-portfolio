@@ -14,20 +14,42 @@ const skills: Skill[] = [
   { name: "TypeScript", proficiency: 85, category: "Frontend" },
   { name: "Tailwind CSS", proficiency: 92, category: "Frontend" },
   { name: "Framer Motion", proficiency: 88, category: "Frontend" },
+  { name: "GSAP", category: "Frontend" },
+  { name: "Three.js", category: "Frontend" },
+  { name: "React Three Fiber", category: "Frontend" },
   { name: "JavaScript", category: "Frontend" },
   { name: "HTML/CSS", category: "Frontend" },
   { name: "Node.js", proficiency: 80, category: "Backend" },
   { name: "Firebase", proficiency: 90, category: "Backend" },
   { name: "Supabase", proficiency: 85, category: "Backend" },
-  { name: "Stripe", proficiency: 82, category: "Backend" },
   { name: "Firestore", category: "Backend" },
-  { name: "Authorize.net", category: "Backend" },
   { name: "SQL", category: "Backend" },
+  { name: "PostgreSQL", category: "Backend" },
+  { name: "Prisma", category: "Backend" },
+  { name: "Better Auth", category: "Backend" },
+  { name: "Zod", category: "Backend" },
+  // Payments: every provider below is wired into a live client project
+  { name: "Stripe", proficiency: 82, category: "Payments" },
+  { name: "Authorize.net", category: "Payments" },
+  { name: "PayPal", category: "Payments" },
+  { name: "Shopify", category: "Payments" },
+  { name: "Stripe Webhooks", category: "Payments" },
+  // APIs & integrations, as found in the project repos
+  { name: "REST APIs", category: "APIs & Integrations" },
+  { name: "Webhooks", category: "APIs & Integrations" },
+  { name: "Cron Jobs", category: "APIs & Integrations" },
+  { name: "Resend", category: "APIs & Integrations" },
+  { name: "Nodemailer", category: "APIs & Integrations" },
+  { name: "Calendar Sync", category: "APIs & Integrations" },
+  { name: "Zoom", category: "APIs & Integrations" },
+  { name: "WhatsApp", category: "APIs & Integrations" },
+  { name: "PDF Generation", category: "APIs & Integrations" },
   { name: "React Native", proficiency: 75, category: "Mobile" },
   { name: "Flutter", proficiency: 70, category: "Mobile" },
   { name: "Git", proficiency: 88, category: "DevOps" },
   { name: "Docker", proficiency: 65, category: "DevOps" },
   { name: "CI/CD", proficiency: 70, category: "DevOps" },
+  { name: "Vercel", category: "DevOps" },
   { name: "Cybersecurity", proficiency: 75, category: "Security" },
   { name: "Machine Learning", proficiency: 60, category: "AI" },
   { name: "NLP", proficiency: 65, category: "AI" },
@@ -41,7 +63,7 @@ const skills: Skill[] = [
   { name: "Critical Thinking", category: "Also" },
 ]
 
-const categories = ["Frontend", "Backend", "Mobile", "DevOps", "Languages", "Security", "AI", "Also"]
+const categories = ["Frontend", "Backend", "Payments", "APIs & Integrations", "Mobile", "DevOps", "Languages", "Security", "AI", "Also"]
 
 // Real counts, derived from the project list so they stay true as projects are added.
 const clientProjects = projects.filter((p) => p.category === "professional")
@@ -49,7 +71,7 @@ const techUsed = new Set(projects.flatMap((p) => p.tags.filter(isTech)))
 const countries = new Set(clientProjects.map((p) => p.board?.region).filter(Boolean))
 
 const stats = [
-  { label: "Years Experience", value: "1+" },
+  { label: "Years Experience", value: "2+" },
   { label: "Client Projects", value: String(clientProjects.length) },
   { label: "Technologies Used", value: String(techUsed.size) },
   { label: "Countries Served", value: String(countries.size) },

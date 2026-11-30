@@ -10,8 +10,10 @@ type Line = { kind: "in" | "out"; text: ReactNode }
 const PROMPT = "guest@usmanarshad:~$"
 
 const stack: Record<string, string[]> = {
-  frontend: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Framer Motion", "HTML/CSS"],
-  backend: ["Node.js", "Firebase", "Firestore", "Supabase", "Stripe", "Authorize.net", "SQL"],
+  frontend: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Framer Motion", "GSAP", "Three.js", "HTML/CSS"],
+  backend: ["Node.js", "Supabase", "Firebase", "PostgreSQL", "Prisma", "Better Auth", "SQL"],
+  payments: ["Stripe", "Stripe Webhooks", "Authorize.net", "PayPal", "Shopify"],
+  apis: ["REST APIs", "Webhooks", "Cron Jobs", "Resend", "Calendar Sync", "Zoom", "WhatsApp"],
   mobile: ["React Native", "Flutter"],
   devops: ["Git", "Docker", "CI/CD"],
   security: ["Cybersecurity"],
@@ -46,7 +48,7 @@ function run(raw: string): ReactNode[] | "clear" {
         <Cols key="h" rows={[
           ["whoami", "who is behind this terminal"],
           ["skills", "the full stack, by area"],
-          ["stack <area>", "frontend · backend · mobile · devops · security · ai"],
+          ["stack <area>", "frontend · backend · payments · apis · mobile · devops · security · ai"],
           ["projects", "client projects shipped"],
           ["contact", "email and phone"],
           ["cv", "download my CV"],
@@ -85,7 +87,7 @@ function run(raw: string): ReactNode[] | "clear" {
     case "contact":
       return [
         <span key="e">email  <a className="text-bone underline decoration-rule underline-offset-4 hover:decoration-emerald" href="mailto:usman11arshad22@gmail.com">usman11arshad22@gmail.com</a></span>,
-        <span key="p">phone  <a className="text-bone underline decoration-rule underline-offset-4 hover:decoration-emerald" href="tel:+923243432335">+92 324 343 2335</a></span>,
+        <span key="p">phone  <a className="text-bone underline decoration-rule underline-offset-4 hover:decoration-emerald" href="https://wa.me/923395656599" target="_blank" rel="noopener noreferrer">+92 339 5656599 (WhatsApp)</a></span>,
       ]
     case "cv":
     case "resume":

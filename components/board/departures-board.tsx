@@ -3,13 +3,14 @@
 import { memo, useEffect, useMemo, useState } from "react"
 import Image from "next/image"
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion"
-import { ArrowDownRight, ChevronDown } from "lucide-react"
+import { ArrowDownRight, ChevronDown, PlaneTakeoff } from "lucide-react"
 import SplitFlap from "./split-flap"
 import GroupIcon from "../group-icon"
+import Flag, { countryFlags } from "../flag"
+import RouteMap from "./route-map"
 import { projectGroups, projects, type Project, type ProjectGroup } from "@/data/projects"
 import { cn } from "@/lib/utils"
 
-type Status = "Ongoing" | "Live" | "Done"
 
 type Row = {
   id: string
@@ -19,8 +20,6 @@ type Row = {
   group: ProjectGroup
   groupLabel: string
   region?: string
-  ongoing: boolean
-  status: Status
   title: string
   image: string
 }
@@ -30,9 +29,6 @@ const groupShort = Object.fromEntries(projectGroups.map((g) => [g.id, g.short]))
 export const boardRows: Row[] = projects
   .filter((p): p is Project & { board: NonNullable<Project["board"]> } => p.category === "professional" && !!p.board)
   .map((p, i) => {
-    const ongoing = /present/i.test(p.date ?? "")
-    const live = !!p.demo && p.demo !== "#"
-    const status: Status = ongoing ? "Ongoing" : live ? "Live" : "Done"
     return {
       id: p.id,
       no: String(i + 1).padStart(2, "0"),
@@ -41,8 +37,6 @@ export const boardRows: Row[] = projects
       group: p.group,
       groupLabel: groupShort[p.group],
       region: p.board.region,
-      ongoing,
-      status,
       title: p.title,
       image: p.image,
     }
@@ -51,13 +45,20 @@ export const boardRows: Row[] = projects
 /** Rows shown before "View all". The project stack below always has everything. */
 const PREVIEW_ROWS = 12
 
-const regionCode: Record<string, string> = {
-  Ireland: "IE",
-  UK: "UK",
-  US: "US",
-  UAE: "UAE",
-  Pakistan: "PK",
-  "New Zealand": "NZ",
+/** Every client project is live; the board says so once, in one word. */
+const STATUS = "Live"
+
+/** Local time in Islamabad (home base), ticking each minute. Empty until mounted so SSR and client agree. */
+function useIslamabadTime() {
+  const [t, setT] = useState("")
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Karachi" })
+    const tick = () => setT(fmt.format(new Date()))
+    tick()
+    const id = window.setInterval(tick, 15_000)
+    return () => window.clearInterval(id)
+  }, [])
+  return t
 }
 
 /** Blank tiles stand in for a value that is not listed (never invented). */
@@ -109,7 +110,8 @@ function HoverPreview({ row }: { row: Row | null }) {
               <span className="truncate font-display text-sm font-semibold text-bone">{row.client}</span>
               <span className="flex shrink-0 items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ash">
                 <GroupIcon group={row.group} className="size-3.5" />
-                {[row.kind, row.region].filter(Boolean).join(" · ")}
+                {row.kind}
+                {row.region && <Flag region={row.region} className="text-[0.85rem]" />}
               </span>
             </div>
           </motion.div>
@@ -124,13 +126,17 @@ function DeparturesBoard({ className }: { className?: string }) {
   const [hover, setHover] = useState<Row | null>(null)
   const [preview, setPreview] = useState(false)
   const [all, setAll] = useState(false)
+  const [mapActive, setMapActive] = useState<string | null>(null)
   const rows = all ? boardRows : boardRows.slice(0, PREVIEW_ROWS)
+  const time = useIslamabadTime()
+  // A hovered board row lights its route on the map; the map's own labels do too.
+  const activeRegion = mapActive ?? hover?.region ?? null
 
   useEffect(() => {
     setPreview(window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce)
   }, [reduce])
 
-  // Summary strip: computed from the data, so it updates when projects are added.
+  // Summary: computed from the data, so it updates when projects are added.
   const { countries, groups } = useMemo(() => {
     const c = new Map<string, number>()
     boardRows.forEach((r) => {
@@ -148,44 +154,86 @@ function DeparturesBoard({ className }: { className?: string }) {
     <div className={cn("w-full", className)}>
       {/* Board head */}
       <div className="flex flex-wrap items-end justify-between gap-4 pb-5">
-        <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-none tracking-[-0.04em] text-bone">
-          Professional Projects
-        </h2>
-        <span className="board-label tabular">Live client work</span>
+        <div>
+          <p className="board-label flex items-center gap-2 text-emerald">
+            <PlaneTakeoff aria-hidden="true" className="size-4" />
+            Departures · From Islamabad
+          </p>
+          <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-none tracking-[-0.04em] text-bone">
+            Professional Projects
+          </h2>
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="flex items-center gap-2.5">
+            <span className="board-label">ISB local</span>
+            {time ? <SplitFlap text={time} size="sm" animate={false} /> : <Cell width={5} offset={0} size="sm" />}
+          </span>
+          <span className="flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/[0.06] px-3 py-1.5">
+            <span aria-hidden="true" className="live-lamp" />
+            <span className="board-label text-emerald">All {boardRows.length} live</span>
+          </span>
+        </div>
       </div>
 
-      {/* Summary strip */}
-      <div className="grid gap-px overflow-hidden rounded-[1.75rem] border border-rule bg-rule md:grid-cols-[auto_auto_minmax(0,1fr)]">
-        <div className="bg-[hsl(140_5%_7%)] p-5 sm:p-6">
-          <p className="board-label">Clients</p>
-          <div className="mt-3">
-            <SplitFlap text={String(boardRows.length).padStart(2, "0")} size="lg" />
+      {/* Route map + summary */}
+      <div className="grid gap-px overflow-hidden rounded-[1.75rem] border border-rule bg-rule lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="relative min-w-0 overflow-hidden bg-[hsl(140_5%_7%)] p-5 sm:p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <p className="board-label">Route map · {countries.length} countries</p>
+            <p className="hidden text-sm text-ash lg:block">Hover a project to light its route.</p>
           </div>
-        </div>
-        <div className="bg-[hsl(140_5%_7%)] p-5 sm:p-6">
-          <p className="board-label">Countries</p>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-3">
-            {countries.map(([name, n], i) => (
-              <li key={name} className="flex items-center gap-2" title={name}>
-                <SplitFlap text={regionCode[name] ?? name} size="md" live offset={i * 3} />
-                <span className="font-mono text-xs tabular text-ash">
-                  <span className="sr-only">{name}: </span>×{n}
-                </span>
+          <RouteMap countries={countries} active={activeRegion} onActive={setMapActive} className="mx-auto mt-4 max-w-[60rem]" />
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Projects per country">
+            {countries.map(([name, n]) => (
+              <li
+                key={name}
+                onPointerEnter={() => setMapActive(name)}
+                onPointerLeave={() => setMapActive(null)}
+                className={cn(
+                  "flex items-center gap-2 rounded-full border bg-ink/60 py-1.5 pl-2 pr-3 text-sm text-bone/90 transition-colors duration-ui",
+                  activeRegion === name ? "border-emerald/70" : "border-rule",
+                )}
+              >
+                <Flag region={name} className="text-base" />
+                {name}
+                <span className="font-mono text-xs tabular text-ash">{n}</span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="bg-[hsl(140_5%_7%)] p-5 sm:p-6">
-          <p className="board-label">What I build</p>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {groups.map((g) => (
-              <li key={g.id} className="flex items-center gap-2 rounded-full border border-rule bg-ink/60 py-1.5 pl-3 pr-3.5 text-sm text-bone/90">
-                <GroupIcon group={g.id} className="size-4 text-emerald" />
-                {g.label}
-                <span className="font-mono text-xs tabular text-ash">{g.n}</span>
-              </li>
-            ))}
-          </ul>
+
+        <div className="grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-[auto_1fr]">
+          <div className="bg-[hsl(140_5%_7%)] p-5 sm:p-6">
+            <p className="board-label">Clients</p>
+            <div className="mt-3 flex items-end justify-between gap-4">
+              <SplitFlap text={String(boardRows.length).padStart(2, "0")} size="lg" live />
+              <span className="board-label pb-1 text-emerald">100% live</span>
+            </div>
+            {/* Mix of work: one segment per group, sized by count */}
+            <div aria-hidden="true" className="mt-5 flex h-2 gap-[3px] overflow-hidden rounded-full">
+              {groups.map((g, gi) => (
+                <span
+                  key={g.id}
+                  title={`${g.label}: ${g.n}`}
+                  className="h-full rounded-full bg-emerald"
+                  style={{ flexGrow: g.n, opacity: 1 - gi * 0.2 }}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="bg-[hsl(140_5%_7%)] p-5 sm:p-6">
+            <p className="board-label">What I build</p>
+            <ul className="mt-3 grid gap-2.5">
+              {groups.map((g, gi) => (
+                <li key={g.id} className="flex items-center gap-2.5 text-sm text-bone/90">
+                  <span aria-hidden="true" className="size-2 rounded-full bg-emerald" style={{ opacity: 1 - gi * 0.2 }} />
+                  <GroupIcon group={g.id} className="size-4 text-emerald" />
+                  <span className="flex-1">{g.label}</span>
+                  <span className="font-mono text-xs tabular text-ash">{String(g.n).padStart(2, "0")}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -193,7 +241,7 @@ function DeparturesBoard({ className }: { className?: string }) {
       <div className="mt-4 rounded-[1.75rem] border border-rule bg-[hsl(140_5%_7%)] px-3 pb-3 sm:px-5" onPointerLeave={() => setHover(null)}>
         <div
           aria-hidden="true"
-          className="hidden grid-cols-[3rem_minmax(0,1fr)_14.5rem_6rem_8rem_1.5rem] items-center gap-x-4 px-2 py-4 lg:grid"
+          className="hidden grid-cols-[3rem_minmax(0,1fr)_14.5rem_6rem_7rem_1.5rem] items-center gap-x-4 px-2 py-4 lg:grid"
         >
           {["No", "Client", "Type", "Country", "Status"].map((h) => (
             <span key={h} className="board-label">
@@ -214,16 +262,21 @@ function DeparturesBoard({ className }: { className?: string }) {
                   e.stopPropagation()
                   window.dispatchEvent(new CustomEvent("goto-project", { detail: r.id, cancelable: true }))
                 }}
-                onPointerEnter={() => preview && setHover(r)}
-                onFocus={() => preview && setHover(r)}
+                onPointerEnter={() => setHover(r)}
+                onFocus={() => setHover(r)}
                 onBlur={() => setHover(null)}
-                aria-label={`${r.title}. ${r.groupLabel}, ${r.kind}${r.region ? `, ${r.region}` : ""}. ${r.status}. Jump to case study.`}
+                aria-label={`${r.title}. ${r.groupLabel}, ${r.kind}${r.region ? `, ${r.region}` : ""}. ${STATUS}. Jump to case study.`}
                 className={cn(
-                  "group grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2 rounded-2xl border-t border-rule px-2 py-3.5",
-                  "lg:grid-cols-[3rem_minmax(0,1fr)_14.5rem_6rem_8rem_1.5rem] lg:gap-x-4",
+                  "group relative grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2 rounded-2xl border-t border-rule px-2 py-3.5",
+                  "lg:grid-cols-[3rem_minmax(0,1fr)_14.5rem_6rem_7rem_1.5rem] lg:gap-x-4",
                   "transition-colors duration-ui hover:border-transparent hover:bg-flap/70 focus-visible:bg-flap/70",
                 )}
               >
+                {/* Emerald edge marker on the active row */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-y-3 left-0 w-[2px] scale-y-0 rounded-full bg-emerald transition-transform duration-ui ease-out group-hover:scale-y-100 group-focus-visible:scale-y-100"
+                />
                 <span className="board-label tabular text-ash">{r.no}</span>
 
                 {/* Phone: client on tiles + meta line beneath */}
@@ -236,9 +289,13 @@ function DeparturesBoard({ className }: { className?: string }) {
                   </span>
                   <span className="mt-2 flex min-w-0 items-center gap-1.5 text-sm text-ash lg:hidden">
                     <GroupIcon group={r.group} className="size-3.5 shrink-0 text-bone/70" />
-                    <span className="truncate">{[r.kind, r.region].filter(Boolean).join(" · ")}</span>
+                    <span className="truncate">{r.kind}</span>
+                    {r.region && <Flag region={r.region} className="text-[0.8rem]" />}
                     <span aria-hidden="true" className="px-1 text-rule">/</span>
-                    <span className={cn("shrink-0", r.status === "Done" ? "text-bone/80" : "text-emerald")}>{r.status}</span>
+                    <span className="flex shrink-0 items-center gap-1.5 text-emerald">
+                      <span aria-hidden="true" className="live-lamp is-static !size-1.5" />
+                      {STATUS}
+                    </span>
                   </span>
                 </span>
 
@@ -246,11 +303,19 @@ function DeparturesBoard({ className }: { className?: string }) {
                   <GroupIcon group={r.group} className="size-4 shrink-0 text-ash transition-colors duration-ui group-hover:text-emerald" />
                   <Cell value={r.groupLabel} width={6} offset={i + 4} size="sm" />
                 </span>
-                <span className="hidden overflow-hidden lg:block">
-                  <Cell value={r.region ? regionCode[r.region] ?? r.region : undefined} width={3} offset={i + 6} size="sm" />
+                <span className="hidden items-center gap-2 lg:flex">
+                  {r.region ? (
+                    <>
+                      <Flag region={r.region} className="text-[1.35rem]" />
+                      <span className="font-mono text-[0.7rem] tracking-[0.14em] text-ash">{countryFlags[r.region]?.code}</span>
+                    </>
+                  ) : (
+                    <Cell width={3} offset={i + 6} size="sm" />
+                  )}
                 </span>
-                <span className="hidden lg:block">
-                  <SplitFlap text={r.status} live={r.ongoing} size="sm" offset={i + 10} />
+                <span className="hidden items-center gap-2.5 lg:flex">
+                  <span aria-hidden="true" className="live-lamp is-static" />
+                  <SplitFlap text={STATUS} live size="sm" offset={i + 10} />
                 </span>
                 <ArrowDownRight
                   aria-hidden="true"

@@ -4,6 +4,7 @@ import { useRef } from "react"
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -21,6 +22,9 @@ import TechIcon from "../tech-icon"
  */
 function Row({ items, baseVelocity }: { items: string[]; baseVelocity: number }) {
   const reduce = useReducedMotion()
+  const box = useRef<HTMLDivElement>(null)
+  // Only drift while on screen; off screen the loop does no work.
+  const inView = useInView(box, { margin: "100px 0px" })
   const baseX = useMotionValue(0)
   const { scrollY } = useScroll()
   const velocity = useVelocity(scrollY)
@@ -30,7 +34,7 @@ function Row({ items, baseVelocity }: { items: string[]; baseVelocity: number })
   const x = useTransform(baseX, (v) => `${wrap(-50, 0, v)}%`)
 
   useAnimationFrame((_, delta) => {
-    if (reduce) return
+    if (reduce || !inView) return
     let move = direction.current * baseVelocity * (delta / 1000)
     const f = factor.get()
     if (f < 0) direction.current = -1
@@ -54,7 +58,7 @@ function Row({ items, baseVelocity }: { items: string[]; baseVelocity: number })
   )
 
   return (
-    <div className="overflow-hidden">
+    <div ref={box} className="overflow-hidden">
       <motion.div className="marquee-track" style={{ x }}>
         {content}
         {content}

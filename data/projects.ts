@@ -79,7 +79,7 @@ export const projects: Project[] = [
   {
     id: "prexella",
     group: "system",
-    board: { client: "Prexella", kind: "Practice SaaS" },
+    board: { client: "Prexella", kind: "Practice SaaS", region: "US" },
     title: "Prexella - Practice Management Software",
     description:
       "White-label practice management software for therapists and clinics: online booking, e-signed intake, payments, reminders, superbills and a patient portal, all on one screen under the clinic's own brand.",
@@ -93,7 +93,7 @@ export const projects: Project[] = [
   {
     id: "triadic-marketing",
     group: "business",
-    board: { client: "Triadic Media", kind: "Agency site" },
+    board: { client: "Triadic Media", kind: "Agency site", region: "Pakistan" },
     title: "Triadic Marketing - Digital Marketing Agency",
     description:
       "Website for Triadic Media, a full-service, ROI-focused digital marketing agency: services, AI solutions, podcast, portfolio and team, with smooth 3D and scroll animation. Also built its New Zealand site (nz.triadicmarketing.com) with plans, pricing and a lead form.",
@@ -118,6 +118,19 @@ export const projects: Project[] = [
     demo: "https://ocia-web.vercel.app/",
     category: "professional",
     featured: true,
+  },
+  {
+    id: "melon-by-anam",
+    group: "store",
+    board: { client: "Melon by Anam", kind: "Fashion store", region: "Pakistan" },
+    title: "Melon by Anam - Women's Fashion Store",
+    description:
+      "A live Shopify store for Melon by Anam, a Pakistani women's fashion label. Shoppers browse eastern and western collections (lawn, chikankari, block print, embroidered 3-piece suits, western wear and accessories), with hot-selling picks, sale pricing with a countdown banner, and checkout in PKR.",
+    image: shot("melon-by-anam"),
+    tags: ["Shopify", "Collections & catalog", "Sale countdown", "PKR checkout", "Newsletter sign-up"],
+    github: "#",
+    demo: "https://melonbyanam.com/",
+    category: "professional",
   },
   {
     id: "juve-app",
@@ -206,7 +219,7 @@ export const projects: Project[] = [
   {
     id: "saleha-khan",
     group: "brand",
-    board: { client: "Saleha Khan", kind: "Healer booking" },
+    board: { client: "Saleha Khan", kind: "Healer booking", region: "UAE" },
     title: "Saleha Khan - Healer & Therapist",
     description:
       "Developed a session booking website for healer and therapist Saleha Khan, featuring an integrated payment system and an admin dashboard for managing appointments. The site provides a serene, user-friendly interface that reflects her healing practice.",
@@ -235,7 +248,7 @@ export const projects: Project[] = [
   {
     id: "heart2heart",
     group: "brand",
-    board: { client: "Heart2Heart", kind: "Courses" },
+    board: { client: "Heart2Heart", kind: "Courses", region: "UAE" },
     title: "Heart2Heart - Syed Ali Haider Courses",
     description:
       "Online learning for relationship coach Syed Ali Haider. Visitors explore, buy and stream his self-paced courses, with sign-in, Stripe payments and access control per course. A second site sells his live Heart 2 Heart masterclass and Soul Mapping sessions.",
@@ -317,7 +330,7 @@ export const projects: Project[] = [
   {
     id: "triadic-os",
     group: "system",
-    board: { client: "Triadic OS", kind: "Agency OS" },
+    board: { client: "Triadic OS", kind: "Agency OS", region: "Pakistan" },
     title: "Triadic OS - Agency Operating System",
     description:
       "The internal operating system for Triadic Marketing. Each team member, from founder to video editor, signs in to their own role-based workspace.",
@@ -356,7 +369,7 @@ export const projects: Project[] = [
   {
     id: "cerebrix",
     group: "business",
-    board: { client: "Cerebrix", kind: "Tech agency" },
+    board: { client: "Cerebrix", kind: "Tech agency", region: "Pakistan" },
     title: "Cerebrix - AI Tech Services",
     description:
       "Website for an AI-powered tech services agency: SEO, web and mobile development, AI chatbots, content and ad campaigns, shown with 3D and scroll animation.",
@@ -369,7 +382,7 @@ export const projects: Project[] = [
   {
     id: "teskha",
     group: "business",
-    board: { client: "Teskha", kind: "VR & marketing" },
+    board: { client: "Teskha", kind: "VR & marketing", region: "UAE" },
     title: "Teskha - VR/AR & Digital Marketing",
     description:
       "Website for an agency that pairs digital marketing with VR and AR: virtual training, tours, assistants and simulations, by industry.",
@@ -410,7 +423,7 @@ export const projects: Project[] = [
   {
     id: "meadows-crm",
     group: "system",
-    board: { client: "Meadows", kind: "Rehab CRM" },
+    board: { client: "Meadows", kind: "Rehab CRM", region: "Pakistan" },
     title: "Meadows Recovery Centre - CRM",
     description:
       "A front-end CRM demo for a recovery centre with admin, doctor and staff logins: billing, expenses, inventory and low-stock alerts.",
@@ -423,7 +436,7 @@ export const projects: Project[] = [
   {
     id: "pharmasys",
     group: "system",
-    board: { client: "PharmaSys", kind: "Pharmacy system" },
+    board: { client: "PharmaSys", kind: "Pharmacy system", region: "Pakistan" },
     title: "PharmaSys - Pharmacy Management",
     description:
       "A pharmacy management dashboard: medicines and inventory, sales, customers and suppliers.",
@@ -436,7 +449,7 @@ export const projects: Project[] = [
   {
     id: "dental-ai",
     group: "business",
-    board: { client: "DentalAI", kind: "Health tech" },
+    board: { client: "DentalAI", kind: "Health tech", region: "Pakistan" },
     title: "DentalAI - AI Dental Diagnostics",
     description:
       "Website for an AI dental diagnostics product that reads dental images to spot caries, gingivitis, calculus and ulcers, with a diagnostic suite overview and PDF reports.",
@@ -449,7 +462,7 @@ export const projects: Project[] = [
   {
     id: "naheed-mushhdi",
     group: "brand",
-    board: { client: "Naheed Mushhdi", kind: "Therapist site" },
+    board: { client: "Naheed Mushhdi", kind: "Therapist site", region: "Pakistan" },
     title: "Naheed Mushhdi - Humanistic Psychologist",
     description:
       "Personal site for a humanistic psychologist: therapy services, rehabilitation and OPD, her approach, client stories and session booking.",
@@ -462,7 +475,7 @@ export const projects: Project[] = [
   {
     id: "celestial-hub",
     group: "business",
-    board: { client: "Celestial Hub", kind: "Visa services" },
+    board: { client: "Celestial Hub", kind: "Visa services", region: "Bahrain" },
     title: "Celestial Hub - Travel & Visa Services",
     description:
       "Landing page for a travel and visa consultancy: student, work and visit visas, destination countries, success stories and a free consultation form.",
@@ -527,7 +540,7 @@ export const projects: Project[] = [
   {
     id: "safa-foods",
     group: "store",
-    board: { client: "Safa Foods", kind: "Food store" },
+    board: { client: "Safa Foods", kind: "Food store", region: "Pakistan" },
     title: "Safa Foods - Organic Food Store",
     description:
       "Online store for organic food products: product catalogue, cart, sustainability story and customer reviews.",

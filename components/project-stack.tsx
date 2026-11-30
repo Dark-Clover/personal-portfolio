@@ -28,6 +28,9 @@ function splitTitle(title: string): [string, string | undefined] {
   return i > 0 ? [title.slice(0, i), title.slice(i + 3)] : [title, undefined]
 }
 
+/** Cards deeper than this under the pile are hidden (fully covered anyway). */
+const BURIED = 3
+
 function Card({
   project,
   index,
@@ -41,22 +44,19 @@ function Card({
   progress: MotionValue<number>
   stack: boolean
 }) {
-  // Earlier cards sink back slightly as later ones slide over them.
-  const scale = useTransform(progress, (p) => {
-    const start = index / total
-    const t = Math.min(1, Math.max(0, (p - start) / (1 - start || 1)))
-    return 1 - t * (total - 1 - index) * 0.035
-  })
-  const dim = useTransform(progress, (p) => {
-    const start = (index + 1) / total
-    return Math.min(0.55, Math.max(0, (p - start) * total * 0.55))
-  })
+  // How many cards have slid over this one (0..BURIED), from the stack's scroll progress.
+  const covered = (p: number) => Math.min(BURIED, Math.max(0, p * total - index - 1))
+  // Earlier cards sink back slightly as later ones slide over them (capped, so it never collapses).
+  const scale = useTransform(progress, (p) => 1 - covered(p) * 0.025)
+  const dim = useTransform(progress, (p) => Math.min(0.55, covered(p) * 0.55))
+  // A card buried under several others can't be seen: take it out of rendering so the
+  // pile doesn't get heavier to draw the further down you scroll.
+  const visibility = useTransform(progress, (p) => (covered(p) >= BURIED ? "hidden" : "visible"))
 
   const flip = index % 2 === 1
   const [name, tagline] = splitTitle(project.title)
   const tech = project.tags.filter(isTech)
   const features = project.tags.filter((t) => !isTech(t))
-  const ongoing = /present/i.test(project.date ?? "")
   const live = project.demo && project.demo !== "#" && !project.hideButtons
   const groupLabel = projectGroups.find((g) => g.id === project.group)?.label
   const kindLabel = project.category === "professional" ? project.board?.kind : project.category === "academic" ? "Academic" : "Personal"
@@ -66,7 +66,7 @@ function Card({
     <motion.article
       id={`project-${project.id}`}
       aria-labelledby={`card-${project.id}-title`}
-      style={stack ? { scale, top: `calc(var(--header-h) + 1rem + ${Math.min(index, 8) * 0.9}rem)` } : undefined}
+      style={stack ? { scale, visibility, top: `calc(var(--header-h) + 1rem + ${Math.min(index, 8) * 0.9}rem)` } : undefined}
       className={cn("group origin-top scroll-mt-[calc(var(--header-h)+1.5rem)]", stack && "sticky")}
     >
       <Reveal>
@@ -109,7 +109,7 @@ function Card({
                 <SplitFlap text={String(index + 1).padStart(2, "0")} size="sm" />
                 <span className="font-mono text-xs tabular text-ash">/ {String(total).padStart(2, "0")}</span>
                 <span className="ml-auto">
-                  <SplitFlap text={ongoing ? "Ongoing" : live ? "Live" : "Done"} live={ongoing} size="xs" />
+                  <SplitFlap text={project.category === "professional" || live ? "Live" : "Done"} live={project.category === "professional"} size="xs" />
                 </span>
               </div>
               {groupLabel && (

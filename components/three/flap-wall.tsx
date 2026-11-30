@@ -390,7 +390,7 @@ export default function FlapWall({
       {fontReady && (
         <Canvas
           frameloop={visible ? "always" : "never"}
-          dpr={[1, phone ? 1.5 : 2]}
+          dpr={[1, 1.5]}
           camera={{ position: [0, 0, 30], fov: 30, near: 0.1, far: 200 }}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           style={{ pointerEvents: "none" }}

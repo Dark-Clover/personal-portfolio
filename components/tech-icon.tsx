@@ -27,9 +27,12 @@ import {
   siResend,
   siPaypal,
   siShopify,
+  siZod,
+  siWhatsapp,
+  siBetterauth,
   type SimpleIcon,
 } from "simple-icons"
-import { BrainCircuit, CreditCard, Database, Languages, Network, ShieldCheck, type LucideIcon } from "lucide-react"
+import { Braces, BrainCircuit, CalendarClock, Clock, CreditCard, Database, FileText, Languages, Mail, Network, ShieldCheck, Video, Webhook, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /** Brand marks from Simple Icons (CC0). Unknown names fall back to a neutral glyph or nothing. */
@@ -65,6 +68,11 @@ const brands: Record<string, SimpleIcon> = {
   resend: siResend,
   paypal: siPaypal,
   shopify: siShopify,
+  zod: siZod,
+  whatsapp: siWhatsapp,
+  "whatsapp api": siWhatsapp,
+  "better auth": siBetterauth,
+  "react three fiber": siThreedotjs,
   motion: siFramer,
 }
 
@@ -77,6 +85,14 @@ const generic: Record<string, LucideIcon> = {
   "machine learning": BrainCircuit,
   nlp: Languages,
   networking: Network,
+  "rest apis": Braces,
+  webhooks: Webhook,
+  "stripe webhooks": Webhook,
+  "cron jobs": Clock,
+  "pdf generation": FileText,
+  "calendar sync": CalendarClock,
+  nodemailer: Mail,
+  zoom: Video,
 }
 
 /** True for named technologies (logo or payment provider); false for features like "Booking System". */
