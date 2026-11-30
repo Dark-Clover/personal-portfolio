@@ -117,27 +117,9 @@ Steps 1–5 below are DONE:
 - `countries.md` updated. tsc: only 4 old errors in untouched legacy files (image-optimizer.tsx, performance-init.ts).
 **Only step 6 (questions) remains.**
 
-## Remaining (do in this order)
-1. Finish the fresh capture (12 slugs left, see above). Build a contact sheet:
-   `node ~/.claude/skills/oil-ui/scripts/shoot.mjs --stitch a.png ... --columns 6 --out .impeccable/review/live-sheet`
-   Check for blank/half-faded shots (Paun shoes faded last time; use a longer `AFTER` wait) and re-shoot those.
-2. Rewrite `data/projects.ts`:
-   - Every project gets: image `/projects/live/<slug>.png`, a description from the site + README, real tech tags, demo URL (vercel.app for down domains), `group`, and `board { client, kind, region? }`.
-   - No duplicates.
-   - Keep the uni projects (OtakuStream, VeriCheck, SRS, Nessus, Gallery, Music Player).
-3. Build the grouping UI (filter chips + board groups + "View all") per the UI plan above.
-4. Update `C:\Users\Developer Head\Downloads\portfolio-intake\countries.md` with every project (blank country/year for him).
-5. Verify:
-   - `npx tsc --noEmit -p .`
-   - Chrome desktop + 390px phone (gpu-shot), console clean, `document.documentElement.scrollWidth === 390`.
-6. Then ask him about:
-   - countries/years for the blank ones
-   - Authorize.net vs Stripe on Rubina
-   - a clean Vercel alias for Big Hustler
-   - real stats (98% / 20+ placeholders)
-   - Upwork skills (template `Downloads\portfolio-intake\README.md`)
-   - deleting ~10 unused legacy components (project-filter.tsx has a purple gradient)
-   - whether to commit
+## Remaining (updated 2026-11-30, third session)
+Everything is done and committed (0cec439). Years removed from client projects; Rubina shows Stripe + Authorize.net; Big Hustler live at https://thebighustler.vercel.app (alias added); stats derived from data; unused components deleted. Upwork skipped (user said no need).
+Only open item: **countries** for the blank rows in `Downloads\portfolio-intake\countries.md`. When he gives them, set `board.region` in `data/projects.ts` (add a code to `regionCode` in departures-board.tsx if it's a new country). "Countries Served" stat updates by itself.
 
 ## Tools
 - Vercel CLI logged in as `usman11arshad22-9210`. Teams: `usman11arshad22-gmailcoms-projects` (30), `triadic1` (8). `vercel projects ls --scope <team>`. **Never read env vars.**
