@@ -1,0 +1,41 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-27T20:36:15.231Z",
+        "reason": "User's master brief names Inter for body/UI text (Sora for display); body-only use"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-11-27T21:42:09.831Z",
+        "reason": "Throwaway decision-round sketch, not shipped; flagged face is JetBrains Mono, which DESIGN.md declares as the flap face"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-11-27T21:42:10.008Z",
+        "reason": "Throwaway decision-round sketch, not shipped; flagged face is JetBrains Mono, which DESIGN.md declares as the flap face"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-cathode.html"
+        ],
+        "createdAt": "2026-11-27T21:42:10.208Z",
+        "reason": "Throwaway decision-round sketch, not shipped; flagged face is JetBrains Mono, which DESIGN.md declares as the flap face"
+      }
+    ]
+  }
+}

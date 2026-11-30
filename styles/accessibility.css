@@ -1,83 +1,30 @@
-/* Additional Accessibility Styles */
+/* ==========================================================================
+   Accessibility layer
+   Classes toggled on <html> by components/accessibility.tsx:
+   .high-contrast  .reduced-motion  .show-focus
+   ========================================================================== */
 
-/* Focus indicators for keyboard navigation */
-.focus-visible:focus {
-  outline: 2px solid #10b981;
-  outline-offset: 2px;
-}
-
-/* High contrast mode overrides */
-.high-contrast {
-  --tw-bg-opacity: 1;
-  --tw-text-opacity: 1;
-}
-
-.high-contrast .bg-gray-800\/50 {
-  background-color: rgba(255, 255, 255, 0.9) !important;
-}
-
-.high-contrast .text-foreground\/70 {
-  color: rgba(255, 255, 255, 0.9) !important;
-}
-
-.high-contrast .border-emerald-500\/20 {
-  border-color: rgba(255, 255, 255, 0.8) !important;
-}
-
-/* Reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* High contrast preferences */
-@media (prefers-contrast: high) {
-  :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
-    --border: 0 0% 100%;
-  }
-}
-
-/* Touch target sizing for mobile accessibility */
-@media (max-width: 768px) {
-  button, 
-  a, 
-  input, 
-  select, 
-  textarea,
-  [role="button"] {
-    min-height: 44px;
-    min-width: 44px;
-  }
-}
-
-/* Skip link styles */
+/* Skip link: fully off-screen until focused (never peeks on touch layouts) */
 .skip-link {
-  position: absolute;
-  top: -40px;
-  left: 6px;
-  background: #10b981;
-  color: white;
-  padding: 8px 16px;
-  text-decoration: none;
-  border-radius: 4px;
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
   z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: hsl(var(--c-emerald));
+  color: hsl(var(--primary-foreground));
   font-weight: 600;
-  transition: top 0.3s ease;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transform: translateY(calc(-100% - 1.5rem));
+  transition: transform var(--dur-ui) var(--ease-out);
 }
 
-.skip-link:focus {
-  top: 6px;
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
 }
 
-/* Screen reader only text */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -90,50 +37,94 @@
   border: 0;
 }
 
-/* Focus management */
-*:focus-visible {
-  outline: 2px solid #10b981;
-  outline-offset: 2px;
+/* Form focus: emerald edge, no halo */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: hsl(var(--c-emerald));
+  outline: 2px solid hsl(var(--c-emerald));
+  outline-offset: 0;
 }
 
-/* Ensure proper contrast for form elements */
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: #10b981;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+/* Comfortable touch targets for controls on touch layouts.
+   Inline text links are excluded so prose does not reflow. */
+@media (max-width: 768px) {
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    min-height: 44px;
+  }
+  button,
+  [role="button"] {
+    min-width: 44px;
+  }
 }
 
-/* Button focus states */
-button:focus-visible {
-  outline: 2px solid #10b981;
-  outline-offset: 2px;
-}
-
-/* Link focus states */
-a:focus-visible {
-  outline: 2px solid #10b981;
-  outline-offset: 2px;
-}
-
-/* Ensure proper spacing for touch targets */
 .touch-target {
   min-height: 44px;
   min-width: 44px;
-  padding: 12px;
 }
 
-/* High contrast mode for interactive elements */
+/* ---- User-toggled: show focus everywhere ---- */
+.show-focus *:focus {
+  outline: 3px solid hsl(var(--c-emerald)) !important;
+  outline-offset: 2px !important;
+}
+
+/* ---- User-toggled: high contrast ---- */
+.high-contrast {
+  --c-ink: 0 0% 0%;
+  --c-flap: 0 0% 8%;
+  --c-bone: 0 0% 100%;
+  --c-ash: 0 0% 85%;
+  --c-rule: 0 0% 100%;
+}
+
 .high-contrast button,
 .high-contrast a,
 .high-contrast input,
 .high-contrast select,
 .high-contrast textarea {
-  border: 2px solid white !important;
+  border-color: #fff !important;
 }
 
-.high-contrast button:hover,
-.high-contrast a:hover {
-  background-color: white !important;
-  color: black !important;
+/* ---- Reduced motion: user toggle and OS preference ---- */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --c-ash: 75 3% 78%;
+    --c-rule: 135 5% 40%;
+  }
+}
+
+/* ---- Print ---- */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
 }

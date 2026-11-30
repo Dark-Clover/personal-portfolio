@@ -88,13 +88,12 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
       {/* Accessibility Toggle Button */}
       <motion.div
         className={`fixed bottom-6 right-6 z-50 ${className}`}
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 1, type: "spring" }}
+        initial={false}
       >
         <Button
           onClick={() => setIsOpen(!isOpen)}
-          className="w-12 h-12 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg border-2 border-emerald-400/30"
+          variant="outline"
+          className="size-12 border-rule bg-ink text-bone hover:bg-flap"
           aria-label="Accessibility settings"
           aria-expanded={isOpen}
         >
@@ -106,25 +105,26 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            transition={{ type: "spring", damping: 20 }}
-            className="fixed bottom-24 right-6 z-50 w-80 bg-gray-900/95 backdrop-blur-md rounded-lg border border-emerald-500/30 shadow-2xl"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+            style={{ transformOrigin: "bottom right" }}
+            className="fixed bottom-24 right-6 z-50 w-[min(20rem,calc(100vw-3rem))] rounded-sm border border-rule bg-ink shadow-[0_16px_40px_-12px_rgb(0_0_0/0.6)]"
             role="dialog"
             aria-label="Accessibility settings"
           >
             <div className="p-6 space-y-6">
-              <div className="flex items-center justify-between border-b border-emerald-500/30 pb-3">
-                <h3 className="text-lg font-semibold text-white flex items-center">
-                  <AccessibilityIcon className="h-5 w-5 mr-2 text-emerald-400" />
+              <div className="flex items-center justify-between border-b border-rule pb-3">
+                <h3 className="text-lg font-semibold text-bone flex items-center">
+                  <AccessibilityIcon className="h-5 w-5 mr-2 text-ash" />
                   Accessibility
                 </h3>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => setIsOpen(false)}
-                  className="text-gray-400 hover:text-white"
+                  className="text-ash hover:text-bone"
                   aria-label="Close accessibility settings"
                 >
                   ×
@@ -133,8 +133,8 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
 
               {/* Font Size Control */}
               <div className="space-y-3">
-                <label className="text-sm font-medium text-white flex items-center">
-                  <ZoomIn className="h-4 w-4 mr-2 text-emerald-400" />
+                <label className="text-sm font-medium text-bone flex items-center">
+                  <ZoomIn className="h-4 w-4 mr-2 text-ash" />
                   Font Size
                 </label>
                 <div className="flex items-center space-x-2">
@@ -142,17 +142,17 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
                     variant="outline"
                     size="sm"
                     onClick={() => setFontSize(Math.max(12, fontSize - 2))}
-                    className="border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
+                    className="border-rule text-bone hover:bg-flap"
                     aria-label="Decrease font size"
                   >
                     <ZoomOut className="h-4 w-4" />
                   </Button>
-                  <span className="text-white min-w-[3rem] text-center">{fontSize}px</span>
+                  <span className="text-bone min-w-[3rem] text-center">{fontSize}px</span>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => setFontSize(Math.min(24, fontSize + 2))}
-                    className="border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
+                    className="border-rule text-bone hover:bg-flap"
                     aria-label="Increase font size"
                   >
                     <ZoomIn className="h-4 w-4" />
@@ -162,8 +162,8 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
 
               {/* High Contrast Toggle */}
               <div className="space-y-3">
-                <label className="text-sm font-medium text-white flex items-center">
-                  <Eye className="h-4 w-4 mr-2 text-emerald-400" />
+                <label className="text-sm font-medium text-bone flex items-center">
+                  <Eye className="h-4 w-4 mr-2 text-ash" />
                   High Contrast
                 </label>
                 <Button
@@ -172,8 +172,8 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
                   onClick={() => setHighContrast(!highContrast)}
                   className={`w-full ${
                     highContrast
-                      ? "bg-emerald-600 text-white"
-                      : "border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
+                      ? "bg-emerald text-primary-foreground hover:bg-emerald/85"
+                      : "border-rule text-bone hover:bg-flap"
                   }`}
                   aria-pressed={highContrast}
                 >
@@ -183,8 +183,8 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
 
               {/* Reduced Motion Toggle */}
               <div className="space-y-3">
-                <label className="text-sm font-medium text-white flex items-center">
-                  <VolumeX className="h-4 w-4 mr-2 text-emerald-400" />
+                <label className="text-sm font-medium text-bone flex items-center">
+                  <VolumeX className="h-4 w-4 mr-2 text-ash" />
                   Reduced Motion
                 </label>
                 <Button
@@ -193,8 +193,8 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
                   onClick={() => setReducedMotion(!reducedMotion)}
                   className={`w-full ${
                     reducedMotion
-                      ? "bg-emerald-600 text-white"
-                      : "border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
+                      ? "bg-emerald text-primary-foreground hover:bg-emerald/85"
+                      : "border-rule text-bone hover:bg-flap"
                   }`}
                   aria-pressed={reducedMotion}
                 >
@@ -204,8 +204,8 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
 
               {/* Focus Indicators Toggle */}
               <div className="space-y-3">
-                <label className="text-sm font-medium text-white flex items-center">
-                  <Keyboard className="h-4 w-4 mr-2 text-emerald-400" />
+                <label className="text-sm font-medium text-bone flex items-center">
+                  <Keyboard className="h-4 w-4 mr-2 text-ash" />
                   Show Focus Indicators
                 </label>
                 <Button
@@ -214,8 +214,8 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
                   onClick={() => setShowFocus(!showFocus)}
                   className={`w-full ${
                     showFocus
-                      ? "bg-emerald-600 text-white"
-                      : "border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
+                      ? "bg-emerald text-primary-foreground hover:bg-emerald/85"
+                      : "border-rule text-bone hover:bg-flap"
                   }`}
                   aria-pressed={showFocus}
                 >
@@ -224,12 +224,12 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
               </div>
 
               {/* Reset Button */}
-              <div className="pt-3 border-t border-emerald-500/30">
+              <div className="pt-3 border-t border-rule">
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={resetSettings}
-                  className="w-full border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
+                  className="w-full"
                 >
                   <RotateCcw className="h-4 w-4 mr-2" />
                   Reset to Default
@@ -237,9 +237,9 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
               </div>
 
               {/* Keyboard Shortcuts Info */}
-              <div className="text-xs text-gray-400 space-y-1">
+              <div className="text-xs text-ash space-y-1">
                 <p><strong>Keyboard Shortcuts:</strong></p>
-                <p>Alt + Tab: Skip to main content</p>
+                <p>Tab (from top of page): Skip to main content</p>
                 <p>Escape: Close this panel</p>
                 <p>Tab: Navigate between elements</p>
               </div>
@@ -247,14 +247,6 @@ export default function Accessibility({ className = "" }: AccessibilityProps) {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Skip to main content link */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-emerald-600 text-white px-4 py-2 rounded-md z-50"
-      >
-        Skip to main content
-      </a>
     </>
   )
 }

@@ -41,12 +41,9 @@ export default function ResumeDownloadButton({
   }
 
   return (
-    <Button variant={variant} size={size} className={className} onClick={handleDownload} disabled={isDownloading}>
+    <Button variant={variant} size={size} className={className} onClick={handleDownload} loading={isDownloading}>
       {isDownloading ? (
-        <>
-          <div className="h-4 w-4 border-2 border-current border-t-transparent rounded-full animate-spin mr-2"></div>
-          Downloading...
-        </>
+        "Downloading..."
       ) : (
         children || (
           <>

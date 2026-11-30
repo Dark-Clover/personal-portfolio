@@ -1,145 +1,191 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Menu, X, Code, Terminal, Github, Linkedin } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { useMediaQuery } from "@/hooks/use-media-query"
-import Link from "next/link"
+import { useEffect, useState } from "react"
+import * as Dialog from "@radix-ui/react-dialog"
+import { Menu, X, Github, Linkedin, Instagram, Download } from "lucide-react"
+import { cn } from "@/lib/utils"
+import ResumeDownloadButton from "./resume-download-button"
+
+const navLinks = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Resume", href: "#resume" },
+  { name: "Contact", href: "#contact" },
+]
+
+const socials = [
+  { name: "GitHub", href: "https://github.com/Dark-Clover", Icon: Github },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/usman-arshad-647235247", Icon: Linkedin },
+  { name: "Instagram", href: "https://www.instagram.com/usmaniii", Icon: Instagram },
+]
+
+function Mark() {
+  return (
+    <a href="#home" className="font-mono text-[0.9375rem] font-semibold tracking-tight text-bone">
+      <span className="text-emerald">dev</span>.usman
+    </a>
+  )
+}
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const isMobile = useMediaQuery("(max-width: 768px)")
+  const [active, setActive] = useState("home")
+  const [open, setOpen] = useState(false)
 
+  // Header gains a ground + hairline once content scrolls beneath it.
   useEffect(() => {
-    const handleScroll = () => {
-      const offset = window.scrollY
-      setScrolled(offset > 50)
-    }
-
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen)
-  }
-
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Resume", href: "#resume" },
-    { name: "Contact", href: "#contact" },
-  ]
+  // Current section for aria-current.
+  useEffect(() => {
+    const ids = navLinks.map((l) => l.href.slice(1))
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id))
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    )
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <motion.header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-background/80 backdrop-blur-md shadow-md" : "bg-transparent"
-      }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 h-[var(--header-h)] border-b transition-colors duration-ui",
+        scrolled ? "border-rule bg-ink/95" : "border-transparent bg-transparent",
+      )}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
-          <motion.div
-            className="flex items-center space-x-2"
-            whileHover={{ scale: 1.05 }}
-            transition={{ type: "spring", stiffness: 400, damping: 10 }}
-          >
-            <div className="relative h-8 w-8 bg-emerald-600 rounded-md flex items-center justify-center overflow-hidden">
-              <Terminal className="h-5 w-5 text-white absolute" />
-              <Code className="h-5 w-5 text-white absolute animate-pulse" />
-            </div>
-            <span className="font-mono font-bold text-lg">
-              <span className="text-emerald-500">dev</span>
-              <span className="text-foreground">.usman</span>
-            </span>
-          </motion.div>
+      <div className="page-frame flex h-full items-center justify-between gap-6">
+        <Mark />
 
-          {/* Desktop Navigation */}
-          {!isMobile && (
-            <nav className="hidden md:flex items-center space-x-1">
-              {navLinks.map((link) => (
-                <Link href={link.href} key={link.name} passHref>
-                  <Button variant="ghost" className="relative group px-3">
-                    <span>{link.name}</span>
-                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-500 transition-all duration-300 group-hover:w-full"></span>
-                  </Button>
-                </Link>
-              ))}
-            </nav>
-          )}
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {navLinks.map((l) => {
+              const current = active === l.href.slice(1)
+              return (
+                <li key={l.name}>
+                  <a
+                    href={l.href}
+                    aria-current={current ? "location" : undefined}
+                    className={cn(
+                      "relative rounded-sm px-3 py-2 text-sm font-medium transition-colors duration-ui",
+                      current ? "text-bone" : "text-ash hover:text-bone",
+                    )}
+                  >
+                    {l.name}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute inset-x-3 -bottom-px h-px origin-left bg-emerald transition-transform duration-ui ease-out",
+                        current ? "scale-x-100" : "scale-x-0",
+                      )}
+                    />
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
 
-          <div className="flex items-center space-x-2">
-            <motion.a
-              href="https://github.com/Dark-Clover"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              whileTap={{ scale: 0.9 }}
-              className="text-foreground/80 hover:text-emerald-500 transition-colors"
+        <div className="flex items-center gap-1">
+          <ul className="hidden items-center gap-1 sm:flex">
+            {socials.slice(0, 2).map(({ name, href, Icon }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${name} (opens in a new tab)`}
+                  className="pressable grid size-10 place-items-center rounded-sm text-ash hover:bg-flap hover:text-bone"
+                >
+                  <Icon className="size-[18px]" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          {/* Phone + tablet menu */}
+          <Dialog.Root open={open} onOpenChange={setOpen}>
+            <Dialog.Trigger
+              className="pressable grid size-11 place-items-center rounded-sm text-bone hover:bg-flap lg:hidden"
+              aria-label="Open menu"
             >
-              <Github className="h-5 w-5" />
-              <span className="sr-only">GitHub</span>
-            </motion.a>
-            <motion.a
-              href="https://www.linkedin.com/in/usman-arshad-647235247"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.1, rotate: -5 }}
-              whileTap={{ scale: 0.9 }}
-              className="text-foreground/80 hover:text-emerald-500 transition-colors"
-            >
-              <Linkedin className="h-5 w-5" />
-              <span className="sr-only">LinkedIn</span>
-            </motion.a>
+              <Menu className="size-5" aria-hidden="true" />
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-[60] bg-ink/80 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0" />
+              <Dialog.Content
+                className={cn(
+                  "fixed inset-y-0 right-0 z-[70] flex w-full max-w-sm flex-col border-l border-rule bg-ink",
+                  "data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=open]:duration-300",
+                  "data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=closed]:duration-200",
+                )}
+              >
+                <div className="flex h-[var(--header-h)] items-center justify-between border-b border-rule px-[var(--page-gutter)]">
+                  <Dialog.Title asChild>
+                    <span className="font-mono text-[0.9375rem] font-semibold text-bone">
+                      <span className="text-emerald">dev</span>.usman
+                    </span>
+                  </Dialog.Title>
+                  <Dialog.Close className="pressable grid size-11 place-items-center rounded-sm text-bone hover:bg-flap" aria-label="Close menu">
+                    <X className="size-5" aria-hidden="true" />
+                  </Dialog.Close>
+                </div>
+                <Dialog.Description className="sr-only">Site sections and links</Dialog.Description>
 
-            {/* Mobile Menu Button */}
-            {isMobile && (
-              <Button variant="ghost" size="icon" onClick={toggleMenu} className="md:hidden">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Menu</span>
-              </Button>
-            )}
-          </div>
+                <nav aria-label="Primary" className="flex-1 overflow-y-auto px-[var(--page-gutter)] py-4">
+                  <ul>
+                    {navLinks.map((l) => (
+                      <li key={l.name} className="border-b border-rule">
+                        <a
+                          href={l.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={active === l.href.slice(1) ? "location" : undefined}
+                          className="block py-4 font-display text-2xl font-semibold tracking-[-0.03em] text-bone aria-[current]:text-emerald"
+                        >
+                          {l.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+
+                <div className="space-y-4 border-t border-rule px-[var(--page-gutter)] py-6">
+                  <ResumeDownloadButton variant="outline" size="lg" className="w-full">
+                    <Download aria-hidden="true" />
+                    Download CV
+                  </ResumeDownloadButton>
+                  <ul className="flex gap-2">
+                    {socials.map(({ name, href, Icon }) => (
+                      <li key={name}>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${name} (opens in a new tab)`}
+                          className="pressable grid size-11 place-items-center rounded-sm border border-rule text-ash hover:text-bone"
+                        >
+                          <Icon className="size-[18px]" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
         </div>
       </div>
-
-      {/* Mobile Navigation */}
-      <AnimatePresence>
-        {isOpen && isMobile && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-background/95 backdrop-blur-md border-b border-border"
-          >
-            <div className="container mx-auto px-4 py-4">
-              <div className="flex justify-end mb-4">
-                <Button variant="ghost" size="icon" onClick={toggleMenu}>
-                  <X className="h-6 w-6" />
-                  <span className="sr-only">Close Menu</span>
-                </Button>
-              </div>
-              <nav className="flex flex-col space-y-4">
-                {navLinks.map((link) => (
-                  <Link href={link.href} key={link.name} passHref>
-                    <Button variant="ghost" className="justify-start" onClick={toggleMenu}>
-                      {link.name}
-                    </Button>
-                  </Link>
-                ))}
-              </nav>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+    </header>
   )
 }

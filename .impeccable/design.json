@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00.000Z",
+  "title": "Design System: dev.usman",
+  "extensions": {
+    "colorMeta": {
+      "board-ink": { "role": "neutral", "displayName": "Board Ink", "canonical": "hsl(150 8% 5%)", "tonalRamp": ["#050606", "#0B0D0C", "#1A1D1B", "#2A2E2B", "#4A4F4C", "#757A76", "#A9ADAA", "#E4E6E5"] },
+      "flap": { "role": "neutral", "displayName": "Flap", "canonical": "hsl(140 5% 11%)", "tonalRamp": ["#0B0D0C", "#1A1D1B", "#252926", "#333834", "#4D534F", "#787E79", "#ABB0AC", "#E4E7E5"] },
+      "bone": { "role": "neutral", "displayName": "Bone", "canonical": "hsl(47 16% 89%)", "tonalRamp": ["#2B2A26", "#4A4840", "#6E6B60", "#949083", "#B9B5A8", "#D4D1C6", "#E8E6DF", "#F6F5F1"] },
+      "live-emerald": { "role": "primary", "displayName": "Live Emerald", "canonical": "hsl(160 84% 39%)", "tonalRamp": ["#022C22", "#064E3B", "#047857", "#059669", "#10B981", "#34D399", "#A7F3D0", "#ECFDF5"] },
+      "on-emerald": { "role": "primary", "displayName": "On Emerald", "canonical": "hsl(155 64% 5%)", "tonalRamp": ["#020905", "#04120C", "#0A2A1C", "#124430", "#1E6448", "#3A8D69", "#86C2A7", "#DDF1E7"] },
+      "ash": { "role": "neutral", "displayName": "Ash", "canonical": "hsl(75 3% 62%)", "tonalRamp": ["#25261F", "#3D3E38", "#5A5C55", "#7A7C76", "#9EA09A", "#BBBCB7", "#D6D7D3", "#F0F0EE"] },
+      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "hsl(135 5% 17%)", "tonalRamp": ["#121412", "#1E211F", "#2A2E2B", "#3B403C", "#575C58", "#7E837F", "#AEB2AF", "#E3E5E3"] },
+      "signal-red": { "role": "error", "displayName": "Signal Red", "canonical": "hsl(4 72% 58%)", "tonalRamp": ["#3B0D09", "#651812", "#93241B", "#C13427", "#E15147", "#EA8078", "#F3B3AE", "#FBE6E4"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name as live text, contact statement, marquee wordmarks." },
+      "headline": { "displayName": "Flap Headline", "purpose": "Section headings set on split-flap tiles, one row per word." },
+      "lead": { "displayName": "Lead", "purpose": "About statement that lights word by word on scroll." },
+      "title": { "displayName": "Title", "purpose": "Gallery project titles, about subheads, footer name (1.5rem rising to 1.875rem)." },
+      "title-sm": { "displayName": "Title Small", "purpose": "Row titles in resume and skills, board head, category heads." },
+      "body": { "displayName": "Body", "purpose": "Default reading text, capped at 65ch." },
+      "body-lg": { "displayName": "Body Large", "purpose": "Section intros and bio paragraphs." },
+      "label": { "displayName": "Board Label", "purpose": "Uppercase mono column heads, row numbers, metadata. Describes data; never a decorative tag above a heading." },
+      "flap": { "displayName": "Flap Print", "purpose": "Uppercase glyphs on split-flap tiles; size inherited from the row (0.75rem to 1.5rem, or the heading size)." }
+    },
+    "shadows": [
+      { "name": "floating-frame", "value": "0 40px 80px -40px rgb(0 0 0 / 0.8)", "purpose": "Under gallery browser frames so they read as lifted while they travel." },
+      { "name": "floating-panel", "value": "0 16px 40px -12px rgb(0 0 0 / 0.6)", "purpose": "Accessibility settings panel." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "The house curve for press, UI state, reveals and flap settle." },
+      { "name": "ease-in-out-strong", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Clip reveals only." },
+      { "name": "dur-press", "value": "160ms", "purpose": "Press feedback, scale(0.97)." },
+      { "name": "dur-ui", "value": "240ms", "purpose": "Colour, border and underline state changes." },
+      { "name": "dur-reveal", "value": "600ms", "purpose": "Reveal token; scroll reveals run 700ms fade / 900ms rise of 28px, clip reveals 1100ms." },
+      { "name": "flap-settle", "value": "380ms", "purpose": "Each CSS flap glyph drops in once on first view." },
+      { "name": "flap-step", "value": "45ms", "purpose": "Stagger between neighbouring flap tiles." },
+      { "name": "flap-flip-webgl", "value": "90ms", "purpose": "One flap turn on the WebGL wall." },
+      { "name": "spring-magnetic", "value": "stiffness 220, damping 18, mass 0.4", "purpose": "Magnetic pull on hero buttons (desktop mouse only)." },
+      { "name": "spring-progress", "value": "stiffness 120, damping 30, mass 0.4", "purpose": "Resume draw-line progress." },
+      { "name": "lenis", "value": "lerp 0.1, anchor offset -72px", "purpose": "Smooth scroll; off under reduced motion." },
+      { "name": "reduced-motion", "value": "durations 0.01ms; WebGL wall, margin tiles, cursor, magnetic, parallax, marquee off", "purpose": "OS preference or the site toggle leaves a still, readable board." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "page-max", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action in a view; emerald is the live signal.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">View My Work</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 0; font-family: var(--font-body, Inter, system-ui, sans-serif); font-size: 0.875rem; font-weight: 600; letter-spacing: -0.005em; border: 1px solid transparent; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 240ms ease, color 240ms ease, border-color 240ms ease; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #10B981; outline-offset: 3px; } .ds-btn-primary { background: #10B981; color: #04120C; } .ds-btn-primary:hover { background: rgb(16 185 129 / 0.85); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action such as Download CV.",
+      "html": "<button class=\"ds-btn ds-btn-outline\">Download CV</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 0; font-family: var(--font-body, Inter, system-ui, sans-serif); font-size: 0.875rem; font-weight: 600; letter-spacing: -0.005em; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 240ms ease, color 240ms ease, border-color 240ms ease; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #10B981; outline-offset: 3px; } .ds-btn-outline { background: transparent; color: #E8E6DF; border: 1px solid #2A2E2B; } .ds-btn-outline:hover { background: #1A1D1B; border-color: rgb(232 230 223 / 0.7); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Tertiary action such as Contact Me.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">Contact Me</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 0; font-family: var(--font-body, Inter, system-ui, sans-serif); font-size: 0.875rem; font-weight: 600; border: 0; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 240ms ease, color 240ms ease; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #10B981; outline-offset: 3px; } .ds-btn-ghost { background: transparent; color: rgb(232 230 223 / 0.8); } .ds-btn-ghost:hover { background: #1A1D1B; color: #E8E6DF; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Contact form field: ink ground, rule border, emerald on focus.",
+      "html": "<label class=\"ds-label\" for=\"ds-name\">Name</label><input id=\"ds-name\" class=\"ds-input\" placeholder=\"Your full name\">",
+      "css": ".ds-label { display: block; margin-bottom: 8px; font-family: var(--font-body, Inter, system-ui, sans-serif); font-size: 0.875rem; font-weight: 500; color: #E8E6DF; } .ds-input { display: block; width: 100%; padding: 12px 14px; background: #0B0D0C; color: #E8E6DF; border: 1px solid #2A2E2B; border-radius: 0; font-family: var(--font-body, Inter, system-ui, sans-serif); font-size: 1rem; caret-color: #10B981; transition: border-color 240ms ease; } .ds-input::placeholder { color: #9EA09A; } .ds-input:hover { border-color: rgb(158 160 154 / 0.5); } .ds-input:focus-visible { border-color: #10B981; outline: 2px solid #10B981; outline-offset: 0; } .ds-input[aria-invalid=true] { border-color: #E15147; }"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "description": "Header links; the current section carries a 1px emerald underline.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\"><span>dev</span>.usman</a><a class=\"ds-nav-link\" aria-current=\"location\" href=\"#\">About</a><a class=\"ds-nav-link\" href=\"#\">Skills</a><a class=\"ds-nav-link\" href=\"#\">Projects</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 4px; height: 72px; padding: 0 24px; background: rgb(11 13 12 / 0.95); border-bottom: 1px solid #2A2E2B; } .ds-logo { margin-right: auto; font-family: var(--font-flap, 'JetBrains Mono', ui-monospace, monospace); font-size: 0.9375rem; font-weight: 600; color: #E8E6DF; text-decoration: none; } .ds-logo span { color: #10B981; } .ds-nav-link { position: relative; padding: 8px 12px; font-family: var(--font-body, Inter, system-ui, sans-serif); font-size: 0.875rem; font-weight: 500; color: #9EA09A; text-decoration: none; transition: color 240ms ease; } .ds-nav-link:hover { color: #E8E6DF; } .ds-nav-link::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 1px; background: #10B981; transform: scaleX(0); transform-origin: left; transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-nav-link[aria-current]::after { transform: scaleX(1); } .ds-nav-link[aria-current] { color: #E8E6DF; } .ds-nav-link:focus-visible { outline: 2px solid #10B981; outline-offset: 3px; }"
+    },
+    {
+      "name": "Split-Flap Row",
+      "kind": "custom",
+      "refersTo": "flap-tile",
+      "description": "Signature tiles with a hairline seam; live text prints in emerald.",
+      "html": "<span class=\"ds-flap-row\"><span class=\"ds-flap\">S</span><span class=\"ds-flap\">E</span><span class=\"ds-flap\">N</span><span class=\"ds-flap\">T</span></span> <span class=\"ds-flap-row\"><span class=\"ds-flap\" data-live=\"true\">O</span><span class=\"ds-flap\" data-live=\"true\">N</span></span>",
+      "css": ".ds-flap-row { display: inline-flex; gap: 2px; font-size: 1.5rem; } .ds-flap { position: relative; display: inline-grid; place-items: center; width: 1.15em; height: 1.6em; background: #1A1D1B; border-radius: 2px; font-family: var(--font-flap, 'JetBrains Mono', ui-monospace, monospace); font-weight: 600; line-height: 1; text-transform: uppercase; color: #E8E6DF; overflow: hidden; } .ds-flap::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #0B0D0C; } .ds-flap[data-live=true] { color: #10B981; }"
+    },
+    {
+      "name": "Departures Board Row",
+      "kind": "custom",
+      "refersTo": "board-row",
+      "description": "One client on the board: number, client on flaps, status.",
+      "html": "<a class=\"ds-board-row\" href=\"#\"><span class=\"ds-board-label\">01</span><span class=\"ds-flap-row\"><span class=\"ds-flap\">C</span><span class=\"ds-flap\">L</span><span class=\"ds-flap\">A</span><span class=\"ds-flap\">D</span></span><span class=\"ds-flap-row ds-sm\"><span class=\"ds-flap\" data-live=\"true\">O</span><span class=\"ds-flap\" data-live=\"true\">N</span></span></a>",
+      "css": ".ds-board-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 12px 8px; border-top: 1px solid #2A2E2B; color: #E8E6DF; text-decoration: none; transition: background-color 240ms ease; } .ds-board-row:hover, .ds-board-row:focus-visible { background: rgb(26 29 27 / 0.6); } .ds-board-row:focus-visible { outline: 2px solid #10B981; outline-offset: 3px; } .ds-board-label { font-family: var(--font-flap, 'JetBrains Mono', ui-monospace, monospace); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #9EA09A; font-variant-numeric: tabular-nums; } .ds-flap-row { display: inline-flex; gap: 2px; font-size: 1.125rem; } .ds-flap-row.ds-sm { font-size: 0.8125rem; } .ds-flap { position: relative; display: inline-grid; place-items: center; width: 1.15em; height: 1.6em; background: #1A1D1B; border-radius: 2px; font-family: var(--font-flap, 'JetBrains Mono', ui-monospace, monospace); font-weight: 600; line-height: 1; color: #E8E6DF; } .ds-flap::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #0B0D0C; } .ds-flap[data-live=true] { color: #10B981; }"
+    },
+    {
+      "name": "Terminal",
+      "kind": "custom",
+      "description": "Interactive shell framed like the board; emerald prompt.",
+      "html": "<div class=\"ds-term\"><div class=\"ds-term-bar\"><span>usman@portfolio — zsh</span><span>interactive</span></div><div class=\"ds-term-out\"><p class=\"ds-term-in\"><span class=\"ds-prompt\">usman@portfolio:~$</span> skills</p><div>frontend  React, Next.js, TypeScript</div></div><label class=\"ds-term-form\"><span class=\"ds-prompt\">usman@portfolio:~$</span><input placeholder=\"help\"></label></div>",
+      "css": ".ds-term { display: flex; flex-direction: column; border: 1px solid #2A2E2B; border-radius: 0; background: #090B0A; font-family: var(--font-flap, 'JetBrains Mono', ui-monospace, monospace); } .ds-term-bar { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #2A2E2B; font-size: 0.75rem; color: #9EA09A; } .ds-term-out { padding: 16px; font-size: 0.875rem; line-height: 1.625; color: #9EA09A; } .ds-term-out p { margin: 0 0 4px; } .ds-term-in { color: #E8E6DF; } .ds-prompt { color: #10B981; } .ds-term-form { display: flex; gap: 8px; align-items: center; padding: 12px 16px; border-top: 1px solid #2A2E2B; font-size: 0.875rem; } .ds-term-form input { flex: 1; min-width: 0; background: transparent; border: 0; color: #E8E6DF; caret-color: #10B981; font: inherit; outline: none; } .ds-term-form input::placeholder { color: #9EA09A; } .ds-term-form:focus-within { background: rgb(26 29 27 / 0.5); outline: 2px solid #10B981; outline-offset: -2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Terminal Board",
+    "overview": "The site is an airport departures board of shipped work, run as a live instrument. The page ground is board-black, raised surfaces are split-flap tiles, and the only colour that ever lights up is emerald, the way a departures board lights the one flight that is boarding now. The first viewport is a real WebGL wall of flaps that cascades into the name, ripples under the pointer and tips back into depth as you scroll. Beneath it, client projects are rows on a board, not cards in a grid.\n\nDensity is that of a timetable: content is grouped by hairline rows and column alignment, with generous section air above headings and tighter air below. Type does the hierarchy work. Sora carries display and titles, Inter carries reading text, and JetBrains Mono is reserved for the board itself (flaps, column labels, periods, counts and the terminal). Depth comes from the 3D wall and scroll parallax, never from glows, glass or blurred blobs.\n\nMotion is a single grammar: one strong ease-out curve, short UI durations, longer reveals, flaps that snap into place once and never loop. Every moving layer, including both WebGL scenes, switches off under reduced motion. The board then stands still and stays fully readable.",
+    "keyCharacteristics": [
+      "Four tones (board ink, flap, bone, emerald) plus ash and rule for secondary text and hairlines.",
+      "Emerald is a live signal, never decoration.",
+      "Split-flap tiles with a hairline seam are the signature surface, in CSS and in WebGL.",
+      "Rows and hairlines group content; there are no cards with rounded corners.",
+      "Square controls; only flap tiles carry a 2px signage corner.",
+      "One ease-out curve; flaps settle once; everything still under reduced motion."
+    ],
+    "rules": [
+      { "name": "The Live Wire Rule", "body": "Emerald means something is live, selected, in progress or the one thing to press. If an element would still be correct in bone, it must be in bone. Done status prints in bone; only Ongoing prints in emerald.", "section": "colors" },
+      { "name": "The Four Tones Rule", "body": "Every surface is built from ink, flap, bone and emerald, with ash and rule as their quieter steps. No new hues. The one exception is borrowed: technology marks are bone at rest (70%) and take their own brand colour only on hover of their row.", "section": "colors" },
+      { "name": "The Dim Margins Rule", "body": "The scroll-linked tiles in the desktop margins never use emerald and never enter the content column.", "section": "colors" },
+      { "name": "The Board Type Rule", "body": "Mono is for the board: flaps, labels, figures and the terminal. Headings and titles are Sora; anything a person reads as prose is Inter.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Every column of numbers (row numbers, years, periods, counts, percentages) uses tabular figures.", "section": "typography" },
+      { "name": "The No Glow Rule", "body": "No coloured shadows, halos, blur, glass or backdrop filters. The only light effect is inside the WebGL wall, where tiles near the pointer brighten their own surface.", "section": "elevation" },
+      { "name": "The One Fade Rule", "body": "The only gradient on the site is the hero's radial edge fade (transparent at 45% to board ink at 88%), which lets the wall run into the page instead of stopping at a box.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every surface to board ink (#0B0D0C), flap (#1A1D1B), bone (#E8E6DF) and emerald (#10B981), with ash (#9EA09A) and rule (#2A2E2B) for the quieter steps.",
+      "Do reserve emerald for live states: the one primary action, focus, ongoing status, active navigation, progress, the terminal prompt and the SENT confirmation.",
+      "Do group content with 1px rule hairlines and column alignment instead of containers.",
+      "Do set section headings on split-flap tiles and keep the plain text available to screen readers.",
+      "Do show missing data as blank flaps and leave it blank.",
+      "Do use the shared ease-out curve (cubic-bezier(0.23, 1, 0.32, 1)), 160ms press and 240ms UI timings, and let flaps settle once.",
+      "Do give every moving or WebGL layer a still, readable reduced-motion and no-WebGL state.",
+      "Do use tabular figures for every number column."
+    ],
+    "donts": [
+      "Don't use gradients anywhere except the hero's edge fade.",
+      "Don't use glows, coloured shadows, glass, blur or decorative blobs.",
+      "Don't use rounded cards or pill buttons; controls are square and only flap tiles take the 2px corner.",
+      "Don't use emerald decoratively: not for headings, icons at rest, borders at rest, backgrounds or the margin tiles.",
+      "Don't loop flap animations or move controls on hover; hover changes colour and border, and only a trailing arrow icon may nudge 2px toward its destination.",
+      "Don't put uppercase mono tags above headings; mono labels describe data in rows and columns.",
+      "Don't invent metrics, testimonials, client logos, dates or claims; unconfirmed values stay out or stay blank."
+    ]
+  }
+}
