@@ -154,7 +154,7 @@ export default function Contact() {
     const payload: Record<string, string> = {
       access_key: ACCESS_KEY,
       subject: `New portfolio enquiry from ${formData.name}`,
-      from_name: "usmanarshad.tech",
+      from_name: "Usman Arshad portfolio",
       name: formData.name,
       email: formData.email,
       phone: formData.phone,

@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.usmanarshad.tech/sitemap.xml
+Sitemap: https://v0-usman-arshad-portfolio.vercel.app/sitemap.xml

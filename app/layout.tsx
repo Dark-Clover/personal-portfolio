@@ -33,7 +33,7 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 }
 
-const SITE = "https://www.usmanarshad.tech"
+const SITE = "https://v0-usman-arshad-portfolio.vercel.app"
 const TITLE = "Usman Arshad | Full-Stack Developer, Islamabad"
 const DESCRIPTION =
   "Full-stack developer in Islamabad. 38 live client projects across 6 countries: booking systems, clinic software, CRMs, e-commerce and brand sites, built with Next.js, Supabase and Stripe."

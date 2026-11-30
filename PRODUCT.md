@@ -18,7 +18,7 @@ The personal portfolio of Usman Arshad, a full-stack developer and IT graduate o
 A recent IT graduate (23) who already ships production work for paying international clients: agency sites, e-commerce stores, a UK cab-booking system and a US therapy-booking system. Real client delivery leads; academic work in AI and cybersecurity backs it up.
 
 ## Operating Context
-Single-page site at https://www.usmanarshad.tech. Sections: Home, About, Skills, Projects, Resume, Contact, Footer. Visitors arrive from LinkedIn, GitHub, Instagram and direct links, often on mobile. Main actions: browse projects, contact, download CV (`public/resume.pdf`).
+Single-page site at https://v0-usman-arshad-portfolio.vercel.app. Sections: Home, About, Skills, Projects, Resume, Contact, Footer. Visitors arrive from LinkedIn, GitHub, Instagram and direct links, often on mobile. Main actions: browse projects, contact, download CV (`public/resume.pdf`).
 
 ## Capabilities and Constraints
 - Next.js 14 App Router, Tailwind 3, shadcn/ui, framer-motion, three.js (existing stack; keep it).

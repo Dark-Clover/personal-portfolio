@@ -120,7 +120,7 @@ Steps 1–5 below are DONE:
 ## Status (2026-11-30, late)
 All committed and pushed. Latest round ("final touches"):
 - DEPLOY: Vercel project `v0-usman-arshad-portfolio` (team usman11arshad22-gmailcoms-projects) auto-deploys main. Live at https://v0-usman-arshad-portfolio.vercel.app. Removed stale pnpm-lock.yaml (it broke the Vercel install); npm only now.
-- OPEN: usmanarshad.tech does not resolve in DNS (domain likely expired), yet metadataBase/canonical/sitemap/OG all point at it. Ask the user: renew it, or switch those URLs to the vercel.app domain.
+- Domain: usmanarshad.tech expired; user chose to use https://v0-usman-arshad-portfolio.vercel.app (metadataBase, canonical, sitemap, robots, JSON-LD all point there). Resume files still mention the old domain.
 - OPEN: PageSpeed score not run (public API daily quota hit). Run at pagespeed.web.dev.
 - Hover-scroll full-page screenshots in project frames: `components/scroll-shot.tsx`, images in `public/projects/full/*.webp`, heights in `data/project-shots.ts`. Re-capture: `node .impeccable/tools/full-shots.mjs [slug ...]`.
 - Boarding-pass after the contact form: `components/boarding-pass.tsx` (decorative flight no./seat/barcode are hashed from the visitor's name).
