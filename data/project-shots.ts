@@ -37,6 +37,6 @@ export const fullShots: Record<string, number> = {
   "etisalat-home-internet": 7200,
   "du-home-internet": 7200,
   "house-of-saloon": 900,
-  "paun-shoes": 7200,
-  "safa-foods": 4713
+  "safa-foods": 4713,
+  "zaibayi": 4619
 }

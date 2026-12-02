@@ -54,7 +54,7 @@ Add a field to `Project` in `data/projects.ts`, e.g. `group: "brand" | "business
 | Personal brand | Anees Kingsmen, Saleha Khan, Naheed Mushhdi, Reflections with Rubina, Syed Ali Haider Academy, Social Work Exam Ready (Rubina) |
 | Business | CladCreative, Triadic Marketing (+NZ), Juve website, Spaholics, Teskha, Cerebrix, Du internet, Etisalat internet, House of Saloon, MyDoctor Online, Savvy Petrochem, Celestial Hub, Shahana Weddings, Healing Mindz (Dr. Singh), DentalAI, The Airports Transfer, The Big Hustler |
 | System / CRM | Healing Mindz clinic system, Rental Management, PharmaSys, Juve management app, Meadows Recovery CRM, Triadic OS, Prexella, Counselor Booking (Dominican Univ.), H2H Courses, Quiet the Storm (Courses RWR) |
-| E-commerce | Baba Fareed, Savvy Perfumes, Safa Foods, OCIA, Paun Shoes |
+| E-commerce | Baba Fareed, Savvy Perfumes, Safa Foods, OCIA, Zaibayi |
 
 Check after the fresh screenshots: is H2H Courses the same as Syed Ali Haider Academy? If yes, merge.
 
@@ -92,7 +92,7 @@ v0 scaffolds ship recharts/radix/embla by default, so don't list those as real t
 | Cerebrix | cerebrix-website-design | Next 16, GSAP, Three.js, Framer Motion. AI tech services agency. |
 | House of Saloon | v0-house-of-saloon-ui | Next 16. Salon site UI (Gentleman / Lady). |
 | Counselor Booking | v0-professor-booking-form | Next 16, Supabase, Zod. 4-step student booking for Prof. Rubina Vij, Dominican University NY + password-protected dashboard + calendar. |
-| Paun Shoes | paun-store | Next 15, Supabase, Resend, Framer Motion. Handcrafted shoe store/landing (Vercel name "kussa"). |
+| Zaibayi | (Shopify, no repo) | Shopify store for a Pakistani women's clothing brand, zaibayi.com. Replaced Paun Shoes 2026-12-02. |
 | Safa Foods | safafoods | Next 15, Framer Motion. Organic food store. |
 | Celestial Hub | celestial | Next 15, Framer Motion. Landing page (check the screenshot for what it is). |
 | Airports Transfer | TATL-BookingSystem | Next 14, Supabase, Stripe, Resend. |

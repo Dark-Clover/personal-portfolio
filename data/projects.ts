@@ -525,16 +525,16 @@ export const projects: Project[] = [
     category: "professional",
   },
   {
-    id: "paun-shoes",
+    id: "zaibayi",
     group: "store",
-    board: { client: "Paun", kind: "Shoe store", region: "Pakistan" },
-    title: "Paun - Handcrafted Shoes",
+    board: { client: "Zaibayi", kind: "Clothing store", region: "Pakistan" },
+    title: "Zaibayi - Women's Clothing Store",
     description:
-      "Store and landing page for Paun, handcrafted shoes rooted in Pakistani heritage: the craft, the collection, reviews and live purchase notices.",
-    image: shot("paun-shoes"),
-    tags: ["Next.js", "Supabase", "Resend", "Framer Motion", "Purchase notices"],
+      "Shopify store for Zaibayi, a Pakistani women's clothing brand by Farah Qureshi: bridal, formal, semi-formal, casual and kids collections, product pages, cart and checkout.",
+    image: shot("zaibayi"),
+    tags: ["Shopify", "Liquid", "Collections", "Cart & checkout"],
     github: "#",
-    demo: "https://v0-kussa-shoe-landing-page.vercel.app/",
+    demo: "https://zaibayi.com/",
     category: "professional",
   },
   {
