@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 
 const GAP = 26
@@ -10,17 +10,21 @@ const RADIUS = 150 // px of influence around the pointer
  * A field of dots behind the departures board, like the pixel panel of an airport
  * display (React Bits' Dot Grid idea). Dots near the pointer light emerald and lean
  * away from it, then ease back. Canvas, drawn only while the pointer is over it or
- * dots are still settling; touch devices and reduced motion get the still grid.
+ * dots are still settling. Touch devices and reduced motion get nothing.
  */
 export default function DotGrid({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  // Only mouse/trackpad devices get the grid at all: on touch it would be a still pattern nobody can play with.
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    setOn(window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  }, [])
 
   useEffect(() => {
+    if (!on) return
     const canvas = ref.current
     const ctx = canvas?.getContext("2d")
     if (!canvas || !ctx) return
-    const interactive =
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
     let w = 0
     let h = 0
@@ -71,7 +75,6 @@ export default function DotGrid({ className }: { className?: string }) {
 
     const ro = new ResizeObserver(layout)
     ro.observe(canvas)
-    if (!interactive) return () => ro.disconnect()
 
     // The canvas sits under the content, so listen on its section and map into canvas space.
     const host = canvas.parentElement!
@@ -94,7 +97,8 @@ export default function DotGrid({ className }: { className?: string }) {
       host.removeEventListener("pointermove", onMove)
       host.removeEventListener("pointerleave", onLeave)
     }
-  }, [])
+  }, [on])
 
+  if (!on) return null
   return <canvas ref={ref} aria-hidden="true" className={cn("pointer-events-none absolute inset-0 size-full", className)} />
 }

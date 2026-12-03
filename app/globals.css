@@ -802,7 +802,7 @@
     background: hsl(var(--c-ink));
     cursor: pointer;
     /* Hold while the flaps settle, then wipe up off the page. */
-    animation: boarding-out 700ms var(--ease-in-out) 1.9s forwards;
+    animation: boarding-out 600ms var(--ease-in-out) 1.4s forwards;
   }
   /* A second keyframes name so the skip restarts the wipe instead of jumping to its end. */
   html.boarding .boarding-intro.is-skipping {

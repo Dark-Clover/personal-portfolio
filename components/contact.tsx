@@ -3,6 +3,7 @@
 import type React from "react"
 import { useRef, useState } from "react"
 import dynamic from "next/dynamic"
+import { useInView } from "react-intersection-observer"
 import { Mail, Phone, Clock, Github, Linkedin, Instagram, Upload, X, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/components/ui/use-toast"
@@ -83,6 +84,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 export default function Contact() {
+  // The globe's code and WebGL setup wait until Contact is near the screen.
+  const { ref: globeRef, inView: globeNear } = useInView({ triggerOnce: true, rootMargin: "400px 0px" })
   const { toast } = useToast()
   const formRef = useRef<HTMLFormElement>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -233,8 +236,10 @@ export default function Contact() {
       <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Contact information */}
         <aside className="spotlight self-start rounded-[1.75rem] border border-rule bg-[hsl(140_5%_7%)] p-6 sm:p-7 lg:col-span-4">
-          <div className="relative -mx-2 -mt-2 mb-2">
-            <Globe regions={regions} className="mx-auto aspect-square w-full max-w-[22rem]" />
+          <div ref={globeRef} className="relative -mx-2 -mt-2 mb-2">
+            <div className="mx-auto aspect-square w-full max-w-[22rem]">
+              {globeNear && <Globe regions={regions} className="size-full" />}
+            </div>
             <p className="board-label absolute inset-x-0 bottom-1 text-center">
               Clients in <span className="text-emerald">{regions.length} countries</span> · drag to spin
             </p>
