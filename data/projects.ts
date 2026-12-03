@@ -2,8 +2,8 @@
 export type ProjectGroup = "brand" | "business" | "system" | "store" | "university"
 
 export const projectGroups: { id: ProjectGroup; label: string; short: string }[] = [
-  { id: "brand", label: "Personal brands", short: "Brand" },
   { id: "business", label: "Businesses", short: "Business" },
+  { id: "brand", label: "Personal brands", short: "Brand" },
   { id: "system", label: "Systems & CRMs", short: "System" },
   { id: "store", label: "E-commerce", short: "Store" },
   { id: "university", label: "University", short: "Uni" },
@@ -31,8 +31,9 @@ export interface Project {
 
 const shot = (slug: string) => `/projects/live/${slug}.png`
 
-// Order matters: the board shows the first rows, the stack shows all of them.
-export const projects: Project[] = [
+// Order within a group matters: the board shows the first rows, the stack shows all of them.
+// Groups always come in projectGroups order (businesses, personal brands, then the rest).
+const projectList: Project[] = [
   {
     id: "system-healing-mindz",
     group: "system",
@@ -103,6 +104,20 @@ export const projects: Project[] = [
     demo: "https://triadicmarketing.com/",
     category: "professional",
     date: "2023 - Present",
+    featured: true,
+  },
+  {
+    id: "cerebrix",
+    group: "business",
+    board: { client: "Cerebrix", kind: "Tech agency", region: "Pakistan" },
+    title: "Cerebrix - AI Tech Services",
+    description:
+      "Website for an AI-powered tech services agency: SEO, web and mobile development, AI chatbots, content and ad campaigns, shown with 3D and scroll animation.",
+    image: shot("cerebrix"),
+    tags: ["Next.js", "GSAP", "Three.js", "Framer Motion"],
+    github: "#",
+    demo: "https://www.cerebrix.tech/",
+    category: "professional",
     featured: true,
   },
   {
@@ -367,19 +382,6 @@ export const projects: Project[] = [
     category: "professional",
   },
   {
-    id: "cerebrix",
-    group: "business",
-    board: { client: "Cerebrix", kind: "Tech agency", region: "Pakistan" },
-    title: "Cerebrix - AI Tech Services",
-    description:
-      "Website for an AI-powered tech services agency: SEO, web and mobile development, AI chatbots, content and ad campaigns, shown with 3D and scroll animation.",
-    image: shot("cerebrix"),
-    tags: ["Next.js", "GSAP", "Three.js", "Framer Motion"],
-    github: "#",
-    demo: "https://www.cerebrix.tech/",
-    category: "professional",
-  },
-  {
     id: "teskha",
     group: "business",
     board: { client: "Teskha", kind: "VR & marketing", region: "UAE" },
@@ -513,7 +515,7 @@ export const projects: Project[] = [
   },
   {
     id: "house-of-saloon",
-    group: "business",
+    group: "system",
     board: { client: "House of Saloon", kind: "Salon site", region: "Pakistan" },
     title: "House of Saloon - Salon Website UI",
     description:
@@ -636,4 +638,60 @@ export const projects: Project[] = [
     category: "personal",
     hideButtons: true,
   },
+]
+
+const groupRank = Object.fromEntries(projectGroups.map((g, i) => [g.id, i])) as Record<ProjectGroup, number>
+
+/** Hand-picked running order inside a group; anything not listed follows in list order. */
+const lead: Partial<Record<ProjectGroup, string[]>> = {
+  business: [
+    "triadic-marketing",
+    "cerebrix",
+    "clad-creative",
+    "teskha",
+    "shahana",
+    "spaholics",
+    "juve-website",
+    "healing-mindz",
+    "mydoctor-online",
+  ],
+  brand: ["reflections-with-rubina", "aswb-examready", "naheed-mushhdi"],
+}
+const leadRank = (p: Project) => {
+  const i = lead[p.group]?.indexOf(p.id) ?? -1
+  return i < 0 ? 999 : i
+}
+
+export const projects: Project[] = [...projectList].sort(
+  (a, b) => groupRank[a.group] - groupRank[b.group] || leadRank(a) - leadRank(b),
+)
+
+/**
+ * The "All" grid, strongest work first. Listed ids lead in this order; every other
+ * project follows in group order, so university work always ends the grid.
+ */
+const showcaseLead = [
+  "triadic-marketing",
+  "cerebrix",
+  "system-healing-mindz",
+  "the-airports-transfer",
+  "prexella",
+  "clad-creative",
+  "reflections-with-rubina",
+  "spaholics",
+  "ocia",
+  "savvy-perfumes",
+  "baba-fareed-suitings",
+  "teskha",
+  "shahana",
+  "aswb-examready",
+  "naheed-mushhdi",
+  "saleha-khan",
+  "kingsmen-portfolio",
+  "heart2heart",
+  "the-big-hustler",
+]
+export const showcase: Project[] = [
+  ...showcaseLead.map((id) => projects.find((p) => p.id === id)).filter((p): p is Project => !!p),
+  ...projects.filter((p) => !showcaseLead.includes(p.id)),
 ]
