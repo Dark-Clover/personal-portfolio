@@ -25,7 +25,7 @@ export const fullShots: Record<string, number> = {
   "triadic-os": 900,
   "mydoctor-online": 7200,
   "counselor-booking": 1251,
-  "cerebrix": 15521,
+  "cerebrix": 7200,
   "teskha": 900,
   "savvy-petrochem": 7200,
   "the-big-hustler": 4215,
