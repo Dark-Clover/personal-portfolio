@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 import { ArrowUpRight, Check } from "lucide-react"
 import { projectGroups, type Project } from "@/data/projects"
 import GroupIcon from "./group-icon"
+import Flag from "./flag"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { cn } from "@/lib/utils"
 import SplitFlap from "./board/split-flap"
@@ -60,7 +61,7 @@ function Card({
   const live = project.demo && project.demo !== "#" && !project.hideButtons
   const groupLabel = projectGroups.find((g) => g.id === project.group)?.label
   const kindLabel = project.category === "professional" ? project.board?.kind : project.category === "academic" ? "Academic" : "Personal"
-  const context = [kindLabel, project.board?.region, project.institution, project.category === "academic" ? project.date : undefined].filter(Boolean).join("  ·  ")
+  const context = [kindLabel, project.institution, project.category === "academic" ? project.date : undefined].filter(Boolean).join("  ·  ")
 
   return (
     <motion.article
@@ -70,7 +71,7 @@ function Card({
       className={cn("group origin-top scroll-mt-[calc(var(--header-h)+1.5rem)]", stack && "sticky")}
     >
       <Reveal>
-        <div className="relative overflow-hidden rounded-[1.75rem] border border-rule bg-[hsl(140_5%_7%)] shadow-[0_-30px_60px_-30px_rgb(0_0_0/0.9)]">
+        <div className="spotlight relative overflow-hidden rounded-[1.75rem] border border-rule bg-[hsl(140_5%_7%)] shadow-[0_-30px_60px_-30px_rgb(0_0_0/0.9)]">
           <span aria-hidden="true" className={cn("card-glow -top-48", flip ? "-left-40" : "-right-40")} />
           {/* Cards underneath darken as the stack grows */}
           {stack && <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-20 bg-ink" />}
@@ -89,7 +90,7 @@ function Card({
                     <span className="flex-1 truncate text-center font-mono text-xs text-ash">{host(project.demo) || name}</span>
                     <span className="w-10" aria-hidden="true" />
                   </div>
-                  <div className="scroll-frame relative aspect-[16/10] overflow-hidden">
+                  <div className="scroll-frame hover-frame relative aspect-[16/10] overflow-hidden">
                     <ScrollShot image={project.image} alt={`Screenshot of ${project.title}`} priority={index < 1} />
                   </div>
                 </div>
@@ -105,12 +106,20 @@ function Card({
                   <SplitFlap text={project.category === "professional" || live ? "Live" : "Done"} live={project.category === "professional"} size="xs" />
                 </span>
               </div>
-              {groupLabel && (
-                <p className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-emerald/40 bg-emerald/10 py-1 pl-2.5 pr-3 text-xs font-medium text-emerald">
-                  <GroupIcon group={project.group} className="size-3.5" />
-                  {groupLabel}
-                </p>
-              )}
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                {groupLabel && (
+                  <p className="inline-flex items-center gap-1.5 rounded-full border border-emerald/40 bg-emerald/10 py-1 pl-2.5 pr-3 text-xs font-medium text-emerald">
+                    <GroupIcon group={project.group} className="size-3.5" />
+                    {groupLabel}
+                  </p>
+                )}
+                {project.board?.region && (
+                  <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-ink/60 py-1 pl-1.5 pr-3 text-xs font-medium text-bone/90">
+                    <Flag region={project.board.region} className="text-[1.15rem]" />
+                    {project.board.region}
+                  </p>
+                )}
+              </div>
               {context && <p className="board-label mt-3">{context}</p>}
 
               <h3

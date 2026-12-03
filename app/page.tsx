@@ -14,6 +14,9 @@ import Cursor from "@/components/motion/cursor"
 import VelocityMarquee from "@/components/motion/velocity-marquee"
 import ScrollStageGate from "@/components/three/scroll-stage-gate"
 import CommandMenu from "@/components/command-menu"
+import Spotlight from "@/components/motion/spotlight"
+import DotGrid from "@/components/motion/dot-grid"
+import BoardingIntro from "@/components/boarding-intro"
 
 /**
  * Server-rendered single page. Every section's content is in the initial HTML,
@@ -23,6 +26,7 @@ import CommandMenu from "@/components/command-menu"
 export default function Home() {
   return (
     <SmoothScroll>
+      <BoardingIntro />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -33,8 +37,12 @@ export default function Home() {
 
       <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
         <Hero />
-        <div className="page-frame pb-8 pt-16 md:pt-24">
-          <DeparturesBoard />
+        <div className="relative">
+          {/* Pixel panel behind the board; fades out at the edges so it never boxes the section */}
+          <DotGrid className="[mask-image:radial-gradient(ellipse_75%_70%_at_50%_45%,#000_30%,transparent_80%)]" />
+          <div className="page-frame relative pb-8 pt-16 md:pt-24">
+            <DeparturesBoard />
+          </div>
         </div>
         <VelocityMarquee
           rows={[
@@ -59,6 +67,7 @@ export default function Home() {
       <Accessibility />
       <Cursor />
       <CommandMenu />
+      <Spotlight />
     </SmoothScroll>
   )
 }

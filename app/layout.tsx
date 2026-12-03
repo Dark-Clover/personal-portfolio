@@ -104,6 +104,13 @@ export default function RootLayout({
       <head>
         {/* Marks JS as available before first paint so scroll reveals never hide content for no-JS visitors */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* "Now boarding" intro: first visit per session only, never under reduced motion. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(!sessionStorage.getItem('boarded')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)){document.documentElement.classList.add('boarding');sessionStorage.setItem('boarded','1')}}catch(e){}",
+          }}
+        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       </head>
       <body className="font-sans">

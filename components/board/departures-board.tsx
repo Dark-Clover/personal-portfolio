@@ -10,6 +10,7 @@ import Flag, { countryFlags } from "../flag"
 import RouteMap from "./route-map"
 import { projectGroups, projects, type Project, type ProjectGroup } from "@/data/projects"
 import { cn } from "@/lib/utils"
+import { takeoff } from "@/lib/takeoff"
 
 
 type Row = {
@@ -260,6 +261,9 @@ function DeparturesBoard({ className }: { className?: string }) {
                   // The Projects section decides where this lands.
                   e.preventDefault()
                   e.stopPropagation()
+                  // Pointer clicks take off from the cursor; keyboard (detail 0) from the row's arrow.
+                  const box = e.currentTarget.getBoundingClientRect()
+                  takeoff(e.detail ? e.clientX : box.right - 24, e.detail ? e.clientY : box.top + box.height / 2)
                   window.dispatchEvent(new CustomEvent("goto-project", { detail: r.id, cancelable: true }))
                 }}
                 onPointerEnter={() => setHover(r)}

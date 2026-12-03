@@ -673,3 +673,151 @@
     }
   }
 }
+
+/* ==========================================================================
+   Cursor spotlight on cards (components/motion/spotlight.tsx)
+   ========================================================================== */
+@layer components {
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    /* Light on the surface plus a brighter rim where the cursor nears the edge */
+    background:
+      radial-gradient(28rem circle at var(--spot-x, 50%) var(--spot-y, 50%), hsl(var(--c-emerald) / 0.07), transparent 60%);
+    transition: opacity 400ms var(--ease-out);
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 30;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(18rem circle at var(--spot-x, 50%) var(--spot-y, 50%), hsl(var(--c-emerald) / 0.55), transparent 65%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transition: opacity 400ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .spotlight:hover::after,
+    .spotlight:hover::before {
+      opacity: 1;
+    }
+  }
+}
+
+/* ==========================================================================
+   Border beam: a light that travels round the main call to action
+   ========================================================================== */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@layer components {
+  .border-beam {
+    position: relative;
+    display: inline-flex;
+    border-radius: 9999px;
+  }
+  .border-beam::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 280deg, hsl(var(--c-emerald) / 0.25) 310deg, hsl(var(--c-bone)) 350deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .border-beam::before {
+      animation: beam-spin 3.2s linear infinite;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .border-beam::before {
+      background: hsl(var(--c-emerald) / 0.35);
+    }
+  }
+  @keyframes beam-spin {
+    to {
+      --beam-angle: 360deg;
+    }
+  }
+}
+
+/* ==========================================================================
+   Board row take-off and project touchdown (lib/takeoff.ts, project-showcase.tsx)
+   ========================================================================== */
+@layer components {
+  .takeoff-plane {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    pointer-events: none;
+    color: hsl(var(--c-emerald));
+    filter: drop-shadow(0 0 10px hsl(var(--c-emerald) / 0.6));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-landed] > * > .spotlight {
+      animation: touchdown 1.6s var(--ease-out) 0.9s both;
+    }
+  }
+  @keyframes touchdown {
+    0% { box-shadow: 0 0 0 0 hsl(var(--c-emerald) / 0); border-color: hsl(var(--c-rule)); }
+    20% { box-shadow: 0 0 0 2px hsl(var(--c-emerald) / 0.9), 0 0 60px -10px hsl(var(--c-emerald) / 0.5); border-color: hsl(var(--c-emerald)); }
+    100% { box-shadow: 0 0 0 0 hsl(var(--c-emerald) / 0); border-color: hsl(var(--c-rule)); }
+  }
+}
+
+/* ==========================================================================
+   "Now boarding" intro (components/boarding-intro.tsx)
+   ========================================================================== */
+@layer components {
+  .boarding-intro {
+    display: none;
+  }
+  html.boarding .boarding-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    background: hsl(var(--c-ink));
+    cursor: pointer;
+    /* Hold while the flaps settle, then wipe up off the page. */
+    animation: boarding-out 700ms var(--ease-in-out) 1.9s forwards;
+  }
+  /* A second keyframes name so the skip restarts the wipe instead of jumping to its end. */
+  html.boarding .boarding-intro.is-skipping {
+    animation: boarding-out-now 450ms var(--ease-out) forwards;
+  }
+  @keyframes boarding-out-now {
+    to {
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+    }
+  }
+  @keyframes boarding-out {
+    to {
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+    }
+  }
+}

@@ -3,7 +3,7 @@ import { Download } from "lucide-react"
 import ResumeDownloadButton from "./resume-download-button"
 import Reveal from "./motion/reveal"
 import SectionHeader from "./section-header"
-import DrawLine from "./motion/draw-line"
+import FlightLine from "./motion/flight-line"
 import TechIcon from "./tech-icon"
 import SplitFlap from "./board/split-flap"
 
@@ -101,7 +101,7 @@ function RoleCard({ e }: { e: Experience }) {
       >
         <span className={`size-[7px] rounded-full ${ongoing ? "bg-emerald" : "bg-ash/60"}`} />
       </span>
-      <article className="group relative overflow-hidden rounded-[1.75rem] border border-rule bg-[hsl(140_5%_7%)] p-6 transition-colors duration-ui hover:border-ash/40 sm:p-8">
+      <article className="spotlight group relative overflow-hidden rounded-[1.75rem] border border-rule bg-[hsl(140_5%_7%)] p-6 transition-colors duration-ui hover:border-ash/40 sm:p-8">
         {ongoing && <span aria-hidden="true" className="card-glow -right-48 -top-48" />}
         <div className="relative flex flex-wrap items-center gap-3">
           {year && <SplitFlap text={year} size="sm" live={ongoing} />}
@@ -167,7 +167,7 @@ export default function Resume() {
             {/* timeline rail that draws as you scroll */}
             <span aria-hidden="true" className="absolute bottom-0 left-[12px] top-0 w-px sm:left-[20px]">
               <span className="relative block h-full">
-                <DrawLine className="absolute inset-0 block bg-rule" />
+                <FlightLine />
               </span>
             </span>
             <ul className="space-y-6">

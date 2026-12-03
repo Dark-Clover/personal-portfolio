@@ -9,10 +9,21 @@ import Magnetic from "./motion/magnetic"
 import ResumeDownloadButton from "./resume-download-button"
 import { cn } from "@/lib/utils"
 import SplitFlap from "./board/split-flap"
+import CountUp from "./motion/count-up"
+import { isTech } from "./tech-icon"
+import { projects } from "@/data/projects"
 
 const FlapWall = dynamic(() => import("./three/flap-wall"), { ssr: false })
 
 const services = ["Web Development", "Database Management", "Mobile Apps", "UI/UX Design"]
+
+// Real numbers from the project list, so they stay true as work is added.
+const client = projects.filter((p) => p.category === "professional" && p.board)
+const heroStats = [
+  { value: client.length, label: "Live client projects" },
+  { value: new Set(client.map((p) => p.board?.region).filter(Boolean)).size, label: "Countries" },
+  { value: new Set(projects.flatMap((p) => p.tags.filter(isTech))).size, label: "Technologies" },
+]
 
 function canUseWebGL() {
   try {
@@ -106,6 +117,17 @@ export default function Hero() {
                 </li>
               ))}
             </ul>
+            <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
+              {heroStats.map((s, i) => (
+                <div key={s.label} className="flex flex-col-reverse gap-1">
+                  <dt className="board-label">{s.label}</dt>
+                  <dd className="font-mono text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-none tabular tracking-[-0.03em] text-bone">
+                    <CountUp to={s.value} duration={1.4 + i * 0.2} />
+                    {i === 0 && <span aria-hidden="true" className="live-lamp ml-2 inline-block align-middle" />}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="flex flex-wrap gap-3">

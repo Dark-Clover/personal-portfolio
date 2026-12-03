@@ -2,6 +2,7 @@
 
 import type React from "react"
 import { useRef, useState } from "react"
+import dynamic from "next/dynamic"
 import { Mail, Phone, Clock, Github, Linkedin, Instagram, Upload, X, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/components/ui/use-toast"
@@ -9,6 +10,18 @@ import { cn } from "@/lib/utils"
 import SectionHeader from "./section-header"
 import BoardingPass, { type Pass } from "./boarding-pass"
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/contact"
+import { projects } from "@/data/projects"
+
+const Globe = dynamic(() => import("./motion/globe"), { ssr: false })
+
+/** [country, client projects] for the globe, most first. */
+const regions: [string, number][] = Object.entries(
+  projects.reduce<Record<string, number>>((acc, p) => {
+    const r = p.category === "professional" ? p.board?.region : undefined
+    if (r) acc[r] = (acc[r] ?? 0) + 1
+    return acc
+  }, {}),
+).sort((a, b) => b[1] - a[1])
 
 /**
  * Submissions go to Web3Forms (https://web3forms.com). Its access key is meant
@@ -219,7 +232,13 @@ export default function Contact() {
 
       <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Contact information */}
-        <aside className="self-start rounded-[1.75rem] border border-rule bg-[hsl(140_5%_7%)] p-6 sm:p-7 lg:col-span-4">
+        <aside className="spotlight self-start rounded-[1.75rem] border border-rule bg-[hsl(140_5%_7%)] p-6 sm:p-7 lg:col-span-4">
+          <div className="relative -mx-2 -mt-2 mb-2">
+            <Globe regions={regions} className="mx-auto aspect-square w-full max-w-[22rem]" />
+            <p className="board-label absolute inset-x-0 bottom-1 text-center">
+              Clients in <span className="text-emerald">{regions.length} countries</span> · drag to spin
+            </p>
+          </div>
           <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-bone">Get in Touch</h3>
           <dl className="mt-6">
             <div className="flex gap-4 border-t border-rule py-5">
@@ -400,6 +419,7 @@ export default function Contact() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <span className="border-beam">
             <Button type="submit" size="lg" loading={isSubmitting}>
               {isSubmitting ? (
                 "Sending Message..."
@@ -410,6 +430,7 @@ export default function Contact() {
                 </>
               )}
             </Button>
+            </span>
             <p id="form-note" className="text-sm text-ash">
               I typically respond within 24 hours during business days
             </p>

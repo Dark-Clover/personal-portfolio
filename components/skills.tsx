@@ -103,7 +103,7 @@ export default function Skills() {
           {categories.map((cat, ci) => {
             const list = skills.filter((s) => s.category === cat)
             return (
-              <Reveal key={cat} delay={ci * 50} className="relative overflow-hidden rounded-[1.75rem] border border-rule bg-[hsl(140_5%_7%)] p-5 sm:p-6">
+              <Reveal key={cat} delay={ci * 50} className="spotlight relative overflow-hidden rounded-[1.75rem] border border-rule bg-[hsl(140_5%_7%)] p-5 sm:p-6">
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-bone">{cat}</h3>
                   <span className="font-mono text-xs tabular text-ash">{String(list.length).padStart(2, "0")}</span>

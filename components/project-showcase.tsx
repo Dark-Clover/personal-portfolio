@@ -3,7 +3,8 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion"
 import { useLenis } from "lenis/react"
-import { projectGroups, projects, type ProjectGroup } from "@/data/projects"
+import { projectGroups, projects, showcase, type Project, type ProjectGroup } from "@/data/projects"
+import ProjectGrid from "./project-grid"
 import { cn } from "@/lib/utils"
 import GroupIcon from "./group-icon"
 import ProjectStack from "./project-stack"
@@ -19,11 +20,11 @@ const counts = Object.fromEntries(projectGroups.map((g) => [g.id, projects.filte
 function ProjectShowcase() {
   const lenis = useLenis()
   const reduce = useReducedMotion()
-  const [filter, setFilter] = useState<Filter>("all")
+  const [filter, setFilter] = useState<Filter>("business")
   const listRef = useRef<HTMLDivElement>(null)
   const pending = useRef<string | null>(null)
 
-  const items = useMemo(() => (filter === "all" ? projects : projects.filter((p) => p.group === filter)), [filter])
+  const items = useMemo(() => (filter === "all" ? showcase : projects.filter((p) => p.group === filter)), [filter])
 
   const scrollToTop = useCallback(
     (top: number) => {
@@ -36,7 +37,14 @@ function ProjectShowcase() {
   const scrollToProject = useCallback(
     (id: string) => {
       const el = document.getElementById(`project-${id}`)
-      if (el) scrollToTop(el.getBoundingClientRect().top + window.scrollY - 96)
+      if (el) {
+        scrollToTop(el.getBoundingClientRect().top + window.scrollY - 96)
+        // Touchdown: the card glows once when the glide arrives.
+        el.removeAttribute("data-landed")
+        void el.offsetWidth
+        el.setAttribute("data-landed", "")
+        window.setTimeout(() => el.removeAttribute("data-landed"), 2600)
+      }
       return !!el
     },
     [scrollToTop],
@@ -47,8 +55,11 @@ function ProjectShowcase() {
     const onGoto = (e: Event) => {
       const id = (e as CustomEvent<string>).detail
       if (!scrollToProject(id)) {
+        // Open the project's own group (the "All" grid has no case-study cards).
+        const group = projects.find((p) => p.id === id)?.group
+        if (!group) return
         pending.current = id
-        setFilter("all")
+        setFilter(group)
       }
     }
     window.addEventListener("goto-project", onGoto)
@@ -85,8 +96,8 @@ function ProjectShowcase() {
   }
 
   const chips: { id: Filter; label: string; n: number }[] = [
-    { id: "all", label: "All", n: projects.length },
     ...projectGroups.map((g) => ({ id: g.id, label: g.label, n: counts[g.id] })).filter((c) => c.n > 0),
+    { id: "all", label: "All", n: projects.length },
   ]
 
   return (
@@ -146,7 +157,17 @@ function ProjectShowcase() {
         </p>
 
         <div ref={listRef} className="mt-8 md:mt-12">
-          <ProjectStack key={filter} items={items} />
+          {filter === "all" ? (
+            <ProjectGrid
+              items={items}
+              onOpen={(p: Project) => {
+                pending.current = p.id
+                setFilter(p.group)
+              }}
+            />
+          ) : (
+            <ProjectStack key={filter} items={items} />
+          )}
         </div>
       </div>
     </section>
